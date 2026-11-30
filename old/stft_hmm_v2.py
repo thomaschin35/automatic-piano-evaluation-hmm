@@ -13,8 +13,8 @@ import numpy as np
 
 import stft_features
 from score_models import ScoreSegment, midi_to_note_name
-from stft_hmm import (AlignedSegment, SegmentResult,
-                      name_substitutes, print_diagnostic_report, save_alignment_plot)
+from old.stft_hmm import (AlignedSegment, SegmentResult,
+                          name_substitutes, print_diagnostic_report, save_alignment_plot)
 
 
 @dataclass

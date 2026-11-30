@@ -6,7 +6,7 @@ import unittest
 
 import score_models
 from score_models import slice_score_to_segments
-from stft_hmm import SegmentResult
+from old.stft_hmm import SegmentResult
 
 from eval.adapters import segments_to_note_predictions
 from eval.contract import ExtraNotePrediction, NotePrediction, TakePrediction

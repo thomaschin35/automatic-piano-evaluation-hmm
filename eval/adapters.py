@@ -1,7 +1,7 @@
 """
 adapters.py
 Model registry. Each adapter turns one recording into a TakePrediction
-(see eval/contract.py). The "v2" adapter wraps stft_hmm_v2, which grades
+(see eval/contract.py). The "v2" adapter wraps old/stft_hmm_v2, which grades
 time slices, and maps each score note to the slice where it starts.
 """
 from __future__ import annotations
@@ -48,12 +48,12 @@ class V2Adapter:
     onset_only = {"pitch_weight": 0.0}       # overrides for the "can onsets alone align?" check
 
     def config(self) -> dict:
-        from stft_hmm_v2 import TimingConfig
+        from old.stft_hmm_v2 import TimingConfig
         return asdict(TimingConfig())
 
     def analyze(self, bundle, overrides: dict | None = None):
         import dataclasses
-        import stft_hmm_v2 as m
+        from old import stft_hmm_v2 as m
         cfg = dataclasses.replace(m.TimingConfig(), **(overrides or {}))
         alignment, _ = m.create_recording_alignment(bundle, cfg)
         states, A = m.build_graph(alignment, cfg)
@@ -70,7 +70,7 @@ class V2Adapter:
         return TakePrediction(notes=notes, capabilities=self.capabilities)
 
     def predict(self, audio_path: str, piece: PieceSpec, out_dir: Path) -> TakePrediction:
-        import stft_hmm_v2
+        from old import stft_hmm_v2
         out_dir.mkdir(parents=True, exist_ok=True)
         plot = out_dir / "alignment.png"
         log = io.StringIO()

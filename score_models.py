@@ -27,7 +27,7 @@ class ScoreModel:
 
 
 # ---------------------------------------------------------------------------
-# Score Model Builders (Ported from run_pitch_accuracy_cosine.py)
+# Score Model Builders (Ported from old/run_pitch_accuracy_cosine.py)
 # ---------------------------------------------------------------------------
 def _ode_to_joy_with_harmony() -> ScoreModel:
     E_b, Q_b = 1.0, 2.0
