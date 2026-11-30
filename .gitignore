@@ -20,3 +20,10 @@ eval/cache/
 # sheet-music reader env (homr), see ui/README.md
 .venv-omr/
 
+
+# local-only: Claude settings/worktrees, scratch figures, research notes
+.claude/
+figures/
+reports/
+research_notes/
+HANDOFF-*.md
