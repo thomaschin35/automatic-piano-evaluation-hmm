@@ -69,6 +69,12 @@ When the player goes back and plays a passage again, every attempt is graded, no
 `grade.py` returns this as `attempts` (one entry per attempt with its notes and summary); each
 final note carries the `attempt` that graded it, and each extra note the attempt it was played in.
 
+## Saving a run
+
+**Save as report** (under the score) writes `reports/ui/<time>_<title>_<id>/` with a copy of the
+recording and `report.json`: the score as graded (including your edits), the full result, the
+original file name and the git commit. `reports/` is not tracked by git.
+
 ## Inspecting a bar
 
 Below the results, **Inside bar N** shows everything the algorithm saw in one bar (click a bar

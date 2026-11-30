@@ -219,6 +219,7 @@
   <section class="card" id="results" hidden>
     <div class="headline"><div class="pct" id="pct"></div><div><b id="pctLine"></b><div class="muted" id="pctSub"></div></div></div>
     <div class="chips" id="chips"></div>
+    <div class="row"><button id="saveBtn">Save as report</button><span class="status" id="saveStatus" role="status"></span></div>
     <div id="takeWrap" hidden>
       <h2 style="margin-top:20px">Your take, start to finish</h2>
       <div class="muted">Each block is one attempt. You went back where the arrow is; every attempt is graded. Click a block to see it.</div>
@@ -405,6 +406,19 @@ $("gradeBtn").addEventListener("click", async () => {
   } finally { state.busy = false; refreshButton(); }
 });
 
+$("saveBtn").addEventListener("click", async () => {
+  const id = state.result.grade_id;
+  $("saveBtn").disabled = true;
+  setStatus($("saveStatus"), "Saving…", "busy");
+  try {
+    const r = await api("/api/report", { method: "POST", headers: { "Content-Type": "application/json" },
+                                         body: JSON.stringify({ grade_id: id }) });
+    if (id === state.result.grade_id) setStatus($("saveStatus"), `Saved to ${r.path}`);
+  } catch (e) {
+    if (id === state.result.grade_id) { setStatus($("saveStatus"), e.message, "err"); $("saveBtn").disabled = false; }
+  }
+});
+
 const HAND = { RH: "right hand", LH: "left hand" };
 function seek(t) {
   if (t == null) return;
@@ -418,6 +432,7 @@ function where(n, two) { return `Bar ${n.measure}, beat ${fmt(n.beat)}${two ? ` 
 function render(r) {
   const s = r.summary;
   state.result = r;
+  $("saveBtn").disabled = false; setStatus($("saveStatus"), "");
   $("pct").textContent = Math.round(s.score_pct) + "%";
   $("pctLine").textContent = `${s.clean} of ${s.notes} notes right and on time`;
   $("pctSub").textContent = `${r.piece.title}` + (s.tempo_bpm ? ` · played at about ${Math.round(s.tempo_bpm)} beats per minute` : "")

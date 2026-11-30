@@ -12,8 +12,9 @@ Local demo server (standard library only). From the repo root:
     POST /api/grade             body = {audio_id, score} -> grade.to_result(...) + grade_id
     GET  /api/measure?grade_id=G&m=N[&attempt=K]   everything the algorithm saw in bar N, as played in
                                 attempt K or in the final grade (ui/measure_view.py)
+    POST /api/report            body = {grade_id}  -> {path}; saves the run under reports/ui/
 
-Uploads are kept in a temp folder that is deleted when the server stops.
+Uploads are kept in a temp folder that is deleted when the server stops, unless saved as a report.
 """
 from __future__ import annotations
 import argparse
@@ -21,6 +22,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -38,12 +41,14 @@ from score_reader import ScoreReadError, read_score, spec_from_dict, spec_to_dic
 from eval.pieces import all_pieces                                  # noqa: E402
 
 PAGE = Path(__file__).resolve().parent / "index.html"
+REPORTS = ROOT / "reports" / "ui"
 MAX_UPLOAD = 200 * 1024 * 1024
 SCORE_TYPES = {".pdf", ".png", ".jpg", ".jpeg", ".musicxml", ".xml", ".mxl"}
 UPLOADS: Path                                   # set in main()
 GRADE_LOCK = threading.Lock()                   # one recognition / grading job at a time
 RUNS: dict[str, tuple] = {}                     # grade_id -> (bundle, analysis, report, spec, result); last few only
 KEEP_RUNS = 4
+AUDIO_NAMES: dict[str, str] = {}                # audio_id -> the uploaded file's name
 
 
 class UserError(Exception):
@@ -115,6 +120,8 @@ class Handler(BaseHTTPRequestHandler):
             self._handle(lambda: self._audio(filename))
         elif url.path == "/api/grade":
             self._handle(self._grade)
+        elif url.path == "/api/report":
+            self._handle(self._report)
         else:
             self._json({"error": "Not found"}, 404)
 
@@ -145,6 +152,7 @@ class Handler(BaseHTTPRequestHandler):
         suffix = _suffix(filename) or ".wav"
         audio_id = uuid.uuid4().hex
         (UPLOADS / f"audio_{audio_id}{suffix}").write_bytes(self._body())
+        AUDIO_NAMES[audio_id] = filename
         return {"audio_id": audio_id}
 
     def _grade(self) -> dict:
@@ -169,7 +177,32 @@ class Handler(BaseHTTPRequestHandler):
         while len(RUNS) > KEEP_RUNS:
             RUNS.pop(next(iter(RUNS)))
         result["grade_id"] = grade_id
+        result["audio_id"] = audio_id
         return result
+
+    def _report(self) -> dict:
+        try:
+            grade_id = str(json.loads(self._body()).get("grade_id", ""))
+        except (json.JSONDecodeError, AttributeError) as e:
+            raise UserError("Bad request") from e
+        if grade_id not in RUNS:
+            raise UserError("That grading run is no longer on the server; grade again")
+        spec, result = RUNS[grade_id][3:]
+        audio = next(UPLOADS.glob(f"audio_{result['audio_id']}.*"), None)
+        if audio is None:
+            raise UserError("The recording is no longer on the server; upload it again")
+        git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        slug = re.sub(r"[^a-z0-9]+", "-", spec.title.lower()).strip("-")[:40] or "run"
+        saved = time.strftime("%Y-%m-%d_%H%M%S")
+        folder = REPORTS / f"{saved}_{slug}_{grade_id[:6]}"
+        folder.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(audio, folder / f"audio{audio.suffix}")
+        report = {"saved_at": saved, "audio_file": f"audio{audio.suffix}",
+                  "uploaded_as": AUDIO_NAMES.get(result["audio_id"], ""),
+                  "git_commit": git("rev-parse", "HEAD"), "git_uncommitted": git("status", "--porcelain", "-uno"),
+                  "score": spec_to_dict(spec), "result": result}
+        (folder / "report.json").write_text(json.dumps(report, indent=1))
+        return {"path": str(folder.relative_to(ROOT))}
 
     def _measure(self, grade_id: str, m: str, attempt: str = "") -> dict:
         if grade_id not in RUNS:
