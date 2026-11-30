@@ -1,0 +1,14 @@
+# Drill (development, not blind): FP cause 5, fast repeated notes (< 0.35 s between strikes).
+# Each key struck four times in eighths; at 100 bpm that is 0.30 s apart.
+name = "drill_repeat"
+title = "Drill: fast repeated notes, one hand"
+time_signature = [4, 4]
+bpm = 100
+
+[hands]
+RH = [
+  ["C4", 0.5], ["C4", 0.5], ["C4", 0.5], ["C4", 0.5], ["E4", 0.5], ["E4", 0.5], ["E4", 0.5], ["E4", 0.5],
+  ["G4", 0.5], ["G4", 0.5], ["G4", 0.5], ["G4", 0.5], ["C5", 0.5], ["C5", 0.5], ["C5", 0.5], ["C5", 0.5],
+  ["G4", 0.5], ["G4", 0.5], ["G4", 0.5], ["G4", 0.5], ["E4", 0.5], ["E4", 0.5], ["E4", 0.5], ["E4", 0.5],
+  ["C4", 0.5], ["C4", 0.5], ["C4", 0.5], ["C4", 0.5], ["C4", 2],
+]

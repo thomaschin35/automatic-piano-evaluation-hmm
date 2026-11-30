@@ -66,10 +66,13 @@ def build(adapter, kinds=synth.KINDS, with_synth: bool = True, overrides: dict |
     pieces = all_pieces()
     t0 = time.time()
     CRASHES.clear()
-    real, clean_mono = [], []
+    real, clean_mono, drills = [], [], []
     for t, spec, labels, audio in _ready_takes(pieces):
         bundle = load_bundle(audio, t.piece)
         ev = evaluate_take(t.id, spec, labels, _predict(adapter, bundle, spec, overrides))
+        if t.id.startswith("7"):        # drills (eval/DRILLS.md): tuned on, kept out of every other score
+            drills.append(ev)
+            continue
         real.append(ev)
         if labels.perfect and not labels.restarts and t.piece in synth.MONO_PIECES:   # played straight through
             clean_mono.append((t, spec, bundle))
@@ -85,6 +88,9 @@ def build(adapter, kinds=synth.KINDS, with_synth: bool = True, overrides: dict |
         "two_hand_p3": _block([e for e in real if e.piece not in synth.MONO_PIECES and e.take_id.startswith("3")]),
         "mono_round3": _block([e for e in mono if e.take_id.startswith("5")]),
         "two_hand_round3": _block([e for e in real if e.piece not in synth.MONO_PIECES and e.take_id.startswith("5")]),
+        "mono_round4": _block([e for e in mono if e.take_id.startswith("6")]),
+        "two_hand_round4": _block([e for e in real if e.piece not in synth.MONO_PIECES and e.take_id.startswith("6")]),
+        "drills": _block(drills),
     }, "real_errors": [
         f"{r['take']} {r['note_id']} {r['pitch']} gold={r['gold']}{'+' + r['gold_flags'] if r['gold_flags'] else ''}"
         f" pred={r['pred']}{'+' + r['pred_flags'] if r['pred_flags'] else ''}"

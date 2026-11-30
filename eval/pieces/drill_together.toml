@@ -1,0 +1,17 @@
+# Drill (development, not blind): FP cause 7, the other hand strikes the melody note's
+# sub-harmonic at the same moment (G4 = C3's 3rd partial, E5 its 5th, C5 its 4th, D4 = G2's 3rd,
+# C4 = F2's 3rd, E4 = A2's 3rd). F4 over C3 is the control (not a partial).
+name = "drill_together"
+title = "Drill: both hands struck together on related keys"
+time_signature = [4, 4]
+bpm = 80
+
+[hands]
+RH = [
+  ["G4", 2], ["E5", 2], ["C5", 2], ["F4", 2],
+  ["D4", 2], ["C4", 2], ["E4", 2], ["G4", 2],
+]
+LH = [
+  ["C3", 2], ["C3", 2], ["C3", 2], ["C3", 2],
+  ["G2", 2], ["F2", 2], ["A2", 2], ["C3", 2],
+]

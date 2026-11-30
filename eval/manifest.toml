@@ -858,3 +858,128 @@ audio = "recordings/round3/5twinkle-2h-wronglh4.m4a"
 id = "5twinkle-2h-wrongrh10"
 piece = "twinkle_both"
 audio = "recordings/round3/5twinkle-2h-wrongrh10.m4a"
+
+[[take]]
+id = "7leap-1h-clean-fast"
+piece = "drill_leap"
+audio = "recordings/drills/7leap-1h-clean-fast.m4a"
+
+[[take]]
+id = "7leap-1h-clean-loud"
+piece = "drill_leap"
+audio = "recordings/drills/7leap-1h-clean-loud.m4a"
+
+[[take]]
+id = "7leap-1h-clean-soft"
+piece = "drill_leap"
+audio = "recordings/drills/7leap-1h-clean-soft.m4a"
+
+[[take]]
+id = "7leap-1h-clean"
+piece = "drill_leap"
+audio = "recordings/drills/7leap-1h-clean.m4a"
+
+[[take]]
+id = "7leap-1h-mistake-extra7"
+piece = "drill_leap"
+audio = "recordings/drills/7leap-1h-mistake-extra7.m4a"
+
+[[take]]
+id = "7repeat-1h-clean-fast"
+piece = "drill_repeat"
+audio = "recordings/drills/7repeat-1h-clean-fast.m4a"
+
+[[take]]
+id = "7repeat-1h-clean-loud"
+piece = "drill_repeat"
+audio = "recordings/drills/7repeat-1h-clean-loud.m4a"
+
+[[take]]
+id = "7repeat-1h-clean-soft"
+piece = "drill_repeat"
+audio = "recordings/drills/7repeat-1h-clean-soft.m4a"
+
+[[take]]
+id = "7repeat-1h-clean-staccato"
+piece = "drill_repeat"
+audio = "recordings/drills/7repeat-1h-clean-staccato.m4a"
+
+[[take]]
+id = "7repeat-1h-clean"
+piece = "drill_repeat"
+audio = "recordings/drills/7repeat-1h-clean.m4a"
+
+[[take]]
+id = "7ring-2h-clean-bassloud"
+piece = "drill_ring"
+audio = "recordings/drills/7ring-2h-clean-bassloud.m4a"
+
+[[take]]
+id = "7ring-2h-clean-fast"
+piece = "drill_ring"
+audio = "recordings/drills/7ring-2h-clean-fast.m4a"
+
+[[take]]
+id = "7ring-2h-clean-legato"
+piece = "drill_ring"
+audio = "recordings/drills/7ring-2h-clean-legato.m4a"
+
+[[take]]
+id = "7ring-2h-clean-release"
+piece = "drill_ring"
+audio = "recordings/drills/7ring-2h-clean-release.m4a"
+
+[[take]]
+id = "7ring-2h-clean"
+piece = "drill_ring"
+audio = "recordings/drills/7ring-2h-clean.m4a"
+
+[[take]]
+id = "7semitone-1h-clean-legato"
+piece = "drill_semitone"
+audio = "recordings/drills/7semitone-1h-clean-legato.m4a"
+
+[[take]]
+id = "7semitone-1h-clean-loud"
+piece = "drill_semitone"
+audio = "recordings/drills/7semitone-1h-clean-loud.m4a"
+
+[[take]]
+id = "7semitone-1h-clean-slow"
+piece = "drill_semitone"
+audio = "recordings/drills/7semitone-1h-clean-slow.m4a"
+
+[[take]]
+id = "7semitone-1h-clean-soft"
+piece = "drill_semitone"
+audio = "recordings/drills/7semitone-1h-clean-soft.m4a"
+
+[[take]]
+id = "7semitone-1h-clean"
+piece = "drill_semitone"
+audio = "recordings/drills/7semitone-1h-clean.m4a"
+
+[[take]]
+id = "7together-2h-clean-bassloud"
+piece = "drill_together"
+audio = "recordings/drills/7together-2h-clean-bassloud.m4a"
+
+[[take]]
+id = "7together-2h-clean-loud"
+piece = "drill_together"
+audio = "recordings/drills/7together-2h-clean-loud.m4a"
+
+[[take]]
+id = "7together-2h-clean-soft"
+piece = "drill_together"
+audio = "recordings/drills/7together-2h-clean-soft.m4a"
+
+[[take]]
+id = "7together-2h-clean"
+piece = "drill_together"
+audio = "recordings/drills/7together-2h-clean.m4a"
+
+[[take]]
+id = "7together-2h-mistake-miss3"
+piece = "drill_together"
+audio = "recordings/drills/7together-2h-mistake-miss3.m4a"

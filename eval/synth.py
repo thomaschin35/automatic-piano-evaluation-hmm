@@ -168,8 +168,11 @@ def generate(take_id: str, bundle, spec: PieceSpec, kinds=KINDS):
             continue
         for i in range(1, n):
             if kind == "hold":                     # ... filled by the previous note ringing on: the next
-                src = np.arange(max(cut[i - 1] + PRE + 2, cut[i] - 3), cut[i])     # note still STARTS late
-                gold = [GoldError("late", note_id=nid(i))]
+                src = np.array([cut[i] - 1])       # note still STARTS late. Its last frame is held flat: looping
+                gold = [GoldError("late", note_id=nid(i))]   # several frames made a sawtooth (fake re-strikes), and a
+                                                   # fade would jump back up where the recording resumes
+                if cut[i] - 1 < cut[i - 1] + PRE + 2:
+                    continue
             else:                                  # ... silent: the next note comes late
                 src = np.array([-1])                # silent frames
                 gold = [GoldError("late", note_id=nid(i))]

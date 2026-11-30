@@ -89,3 +89,20 @@ almost none of these (one hand, middle register, moderate tempo, stepwise), whic
 Throwaway scripts (not in the repo): a full `eval.cli run` at `5440e5b` and again with the
 `c0e7216` model swapped in, a per-event dump (strikes, salience, full attack, rise in dB, phantom
 and overtone links, verdicts) for each FP, and a scan of every unwritten key beside gold-correct notes.
+
+## 7. Drill findings (2026-11-30, development takes in [DRILLS.md](DRILLS.md))
+
+Drills: 25 takes, 514 notes. False alarms 24 -> 15 so far; each fix and its numbers are in [V3_LOG.md](V3_LOG.md).
+
+| # | Cause | Drill FPs | Evidence | Now |
+|---|---|---|---|---|
+| 5 | **Fast repeat, key still ringing** (refines 5 above): a loud key's level sits near the recording's ceiling (E4 at 0 dB), so its re-strike is only a 3-4 dB dip-and-rise with onset 0.15-0.19, under the 0.20 floor | 17 | `7repeat-*`; C5 peak 0.41 gets strike gain 0.04, so the soft re-strike test is never tried | fix A: 17 -> 11 |
+| 5b | **Repeat faster than the front end resolves**: 0.16 s per note = 7 frames = `same_pitch_gap`, the minimum spacing of two strikes of one key | 7 | `7repeat-1h-clean-fast` (6 missed, 1 late) | **open** (resolution limit) |
+| 10 | **One loud strike counted twice**: a long, loud attack has a second hump in its onset curve exactly `same_pitch_gap` later; the "second strike" shows no rise of the key's own fundamental (-6 to 0 dB) | 3 | E5 in `7leap-1h-mistake-extra7`, C5 in `7ring-2h-clean-bassloud`, F2 in `7together-2h-clean-bassloud` | fix B |
+| 11 | **Noise-floor key vouches for itself**: a key at the noise floor (-51 to -60 dB; a real strike reads ~-23) shows a 6 dB wobble, enters as a weak spectrum-jump candidate (0.30), and is reported as a "fainter repeat" of a neighbour that holds the same noise candidate, never a full strike | 2 | B3 between A#2 and A2 in `7semitone-1h-clean-slow` and `-legato` (B3 has no onset or presence at all there) | proposed fix C |
+| - | Soft / staccato repeats missed; ring C5 (`-bassloud` RH13) and C4 (`-release` RH1) missed | 6 | | not yet traced |
+
+Two lessons on the tests themselves: the synthetic `hold` looped 3 frames (a 7 dB sawtooth no real key
+makes), and synthetic `miss_del` splices create a jump in a ringing key at the cut. Both read as
+re-strikes to a model that looks for dip-and-rise; the first was fixed (flat hold), the second is
+one case and left.

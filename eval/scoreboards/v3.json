@@ -4,33 +4,33 @@
   "all": {
    "n_takes": 153,
    "n_notes": 2252,
-   "clean": 49,
+   "clean": 51,
    "n_perfect": 51,
    "played_pitch_accuracy": 1.0,
    "failed": [],
    "error": {
     "tp": 70,
-    "fp": 5,
+    "fp": 1,
     "fn": 0,
-    "precision": 0.9333333333333333,
+    "precision": 0.9859154929577465,
     "recall": 1.0,
-    "f1": 0.9655172413793104
+    "f1": 0.9929078014184397
    },
    "strict": {
     "tp": 70,
-    "fp": 5,
+    "fp": 1,
     "fn": 0,
-    "precision": 0.9333333333333333,
+    "precision": 0.9859154929577465,
     "recall": 1.0,
-    "f1": 0.9655172413793104
+    "f1": 0.9929078014184397
    },
    "played": {
-    "tp": 90,
+    "tp": 91,
     "fp": 7,
-    "fn": 3,
-    "precision": 0.9278350515463918,
-    "recall": 0.967741935483871,
-    "f1": 0.9473684210526315
+    "fn": 2,
+    "precision": 0.9285714285714286,
+    "recall": 0.978494623655914,
+    "f1": 0.9528795811518325
    },
    "timing": {
     "tp": 33,
@@ -41,36 +41,36 @@
     "f1": 1.0
    },
    "goal": {
-    "tp": 123,
+    "tp": 124,
     "fp": 7,
-    "fn": 3,
-    "precision": 0.9461538461538461,
-    "recall": 0.9761904761904762,
-    "f1": 0.9609375
+    "fn": 2,
+    "precision": 0.9465648854961832,
+    "recall": 0.9841269841269841,
+    "f1": 0.9649805447470817
    },
    "wrong_pitch": {
     "tp": 37,
-    "fp": 4,
+    "fp": 1,
     "fn": 0,
-    "precision": 0.9024390243902439,
+    "precision": 0.9736842105263158,
     "recall": 1.0,
-    "f1": 0.9487179487179487
+    "f1": 0.9866666666666667
    },
    "missed": {
     "tp": 33,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.9705882352941176,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9850746268656716
+    "f1": 1.0
    },
    "extra": {
-    "tp": 20,
-    "fp": 2,
-    "fn": 3,
-    "precision": 0.9090909090909091,
-    "recall": 0.8695652173913043,
-    "f1": 0.8888888888888888
+    "tp": 21,
+    "fp": 6,
+    "fn": 2,
+    "precision": 0.7777777777777778,
+    "recall": 0.9130434782608695,
+    "f1": 0.84
    },
    "held_long": {
     "tp": 0,
@@ -108,33 +108,33 @@
   "mono": {
    "n_takes": 116,
    "n_notes": 1543,
-   "clean": 36,
+   "clean": 37,
    "n_perfect": 37,
    "played_pitch_accuracy": 1.0,
    "failed": [],
    "error": {
     "tp": 55,
-    "fp": 3,
+    "fp": 1,
     "fn": 0,
-    "precision": 0.9482758620689655,
+    "precision": 0.9821428571428571,
     "recall": 1.0,
-    "f1": 0.9734513274336283
+    "f1": 0.990990990990991
    },
    "strict": {
     "tp": 55,
-    "fp": 3,
+    "fp": 1,
     "fn": 0,
-    "precision": 0.9482758620689655,
+    "precision": 0.9821428571428571,
     "recall": 1.0,
-    "f1": 0.9734513274336283
+    "f1": 0.990990990990991
    },
    "played": {
     "tp": 72,
-    "fp": 4,
+    "fp": 3,
     "fn": 2,
-    "precision": 0.9473684210526315,
+    "precision": 0.96,
     "recall": 0.972972972972973,
-    "f1": 0.96
+    "f1": 0.9664429530201343
    },
    "timing": {
     "tp": 23,
@@ -146,19 +146,19 @@
    },
    "goal": {
     "tp": 95,
-    "fp": 4,
+    "fp": 3,
     "fn": 2,
-    "precision": 0.9595959595959596,
+    "precision": 0.9693877551020408,
     "recall": 0.979381443298969,
-    "f1": 0.9693877551020408
+    "f1": 0.9743589743589743
    },
    "wrong_pitch": {
     "tp": 28,
-    "fp": 3,
+    "fp": 1,
     "fn": 0,
-    "precision": 0.9032258064516129,
+    "precision": 0.9655172413793104,
     "recall": 1.0,
-    "f1": 0.9491525423728814
+    "f1": 0.9824561403508771
    },
    "missed": {
     "tp": 27,
@@ -170,11 +170,11 @@
    },
    "extra": {
     "tp": 17,
-    "fp": 1,
+    "fp": 2,
     "fn": 2,
-    "precision": 0.9444444444444444,
+    "precision": 0.8947368421052632,
     "recall": 0.8947368421052632,
-    "f1": 0.918918918918919
+    "f1": 0.8947368421052632
    },
    "held_long": {
     "tp": 0,
@@ -212,33 +212,33 @@
   "two_hand": {
    "n_takes": 37,
    "n_notes": 709,
-   "clean": 13,
+   "clean": 14,
    "n_perfect": 14,
    "played_pitch_accuracy": 1.0,
    "failed": [],
    "error": {
     "tp": 15,
-    "fp": 2,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.8823529411764706,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9375
+    "f1": 1.0
    },
    "strict": {
     "tp": 15,
-    "fp": 2,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.8823529411764706,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9375
+    "f1": 1.0
    },
    "played": {
-    "tp": 18,
-    "fp": 3,
-    "fn": 1,
-    "precision": 0.8571428571428571,
-    "recall": 0.9473684210526315,
-    "f1": 0.9
+    "tp": 19,
+    "fp": 4,
+    "fn": 0,
+    "precision": 0.8260869565217391,
+    "recall": 1.0,
+    "f1": 0.9047619047619048
    },
    "timing": {
     "tp": 10,
@@ -249,36 +249,36 @@
     "f1": 1.0
    },
    "goal": {
-    "tp": 28,
-    "fp": 3,
-    "fn": 1,
-    "precision": 0.9032258064516129,
-    "recall": 0.9655172413793104,
-    "f1": 0.9333333333333333
+    "tp": 29,
+    "fp": 4,
+    "fn": 0,
+    "precision": 0.8787878787878788,
+    "recall": 1.0,
+    "f1": 0.9354838709677419
    },
    "wrong_pitch": {
     "tp": 9,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.9,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9473684210526315
+    "f1": 1.0
    },
    "missed": {
     "tp": 6,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.8571428571428571,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9230769230769231
+    "f1": 1.0
    },
    "extra": {
-    "tp": 3,
-    "fp": 1,
-    "fn": 1,
-    "precision": 0.75,
-    "recall": 0.75,
-    "f1": 0.75
+    "tp": 4,
+    "fp": 4,
+    "fn": 0,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666
    },
    "held_long": {
     "tp": 0,
@@ -442,11 +442,11 @@
    },
    "played": {
     "tp": 6,
-    "fp": 0,
+    "fp": 1,
     "fn": 0,
-    "precision": 1.0,
+    "precision": 0.8571428571428571,
     "recall": 1.0,
-    "f1": 1.0
+    "f1": 0.9230769230769231
    },
    "timing": {
     "tp": 1,
@@ -458,11 +458,11 @@
    },
    "goal": {
     "tp": 7,
-    "fp": 0,
+    "fp": 1,
     "fn": 0,
-    "precision": 1.0,
+    "precision": 0.875,
     "recall": 1.0,
-    "f1": 1.0
+    "f1": 0.9333333333333333
    },
    "wrong_pitch": {
     "tp": 5,
@@ -482,11 +482,11 @@
    },
    "extra": {
     "tp": 0,
-    "fp": 0,
+    "fp": 1,
     "fn": 0,
-    "precision": null,
+    "precision": 0.0,
     "recall": null,
-    "f1": null
+    "f1": 0.0
    },
    "held_long": {
     "tp": 0,
@@ -836,33 +836,33 @@
   "mono_round3": {
    "n_takes": 25,
    "n_notes": 444,
-   "clean": 6,
+   "clean": 7,
    "n_perfect": 7,
    "played_pitch_accuracy": 1.0,
    "failed": [],
    "error": {
     "tp": 10,
-    "fp": 3,
+    "fp": 1,
     "fn": 0,
-    "precision": 0.7692307692307693,
+    "precision": 0.9090909090909091,
     "recall": 1.0,
-    "f1": 0.8695652173913043
+    "f1": 0.9523809523809523
    },
    "strict": {
     "tp": 10,
-    "fp": 3,
+    "fp": 1,
     "fn": 0,
-    "precision": 0.7692307692307693,
+    "precision": 0.9090909090909091,
     "recall": 1.0,
-    "f1": 0.8695652173913043
+    "f1": 0.9523809523809523
    },
    "played": {
     "tp": 14,
-    "fp": 4,
+    "fp": 2,
     "fn": 1,
-    "precision": 0.7777777777777778,
+    "precision": 0.875,
     "recall": 0.9333333333333333,
-    "f1": 0.8484848484848485
+    "f1": 0.9032258064516129
    },
    "timing": {
     "tp": 5,
@@ -874,19 +874,19 @@
    },
    "goal": {
     "tp": 19,
-    "fp": 4,
+    "fp": 2,
     "fn": 1,
-    "precision": 0.8260869565217391,
+    "precision": 0.9047619047619048,
     "recall": 0.95,
-    "f1": 0.8837209302325582
+    "f1": 0.926829268292683
    },
    "wrong_pitch": {
     "tp": 5,
-    "fp": 3,
+    "fp": 1,
     "fn": 0,
-    "precision": 0.625,
+    "precision": 0.8333333333333334,
     "recall": 1.0,
-    "f1": 0.7692307692307693
+    "f1": 0.9090909090909091
    },
    "missed": {
     "tp": 5,
@@ -940,33 +940,33 @@
   "two_hand_round3": {
    "n_takes": 24,
    "n_notes": 480,
-   "clean": 6,
+   "clean": 7,
    "n_perfect": 7,
    "played_pitch_accuracy": 1.0,
    "failed": [],
    "error": {
     "tp": 11,
-    "fp": 2,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.8461538461538461,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9166666666666666
+    "f1": 1.0
    },
    "strict": {
     "tp": 11,
-    "fp": 2,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.8461538461538461,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9166666666666666
+    "f1": 1.0
    },
    "played": {
-    "tp": 13,
-    "fp": 3,
-    "fn": 1,
-    "precision": 0.8125,
-    "recall": 0.9285714285714286,
-    "f1": 0.8666666666666667
+    "tp": 14,
+    "fp": 4,
+    "fn": 0,
+    "precision": 0.7777777777777778,
+    "recall": 1.0,
+    "f1": 0.875
    },
    "timing": {
     "tp": 8,
@@ -977,36 +977,36 @@
     "f1": 1.0
    },
    "goal": {
-    "tp": 21,
-    "fp": 3,
-    "fn": 1,
-    "precision": 0.875,
-    "recall": 0.9545454545454546,
-    "f1": 0.9130434782608695
+    "tp": 22,
+    "fp": 4,
+    "fn": 0,
+    "precision": 0.8461538461538461,
+    "recall": 1.0,
+    "f1": 0.9166666666666666
    },
    "wrong_pitch": {
     "tp": 6,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.8571428571428571,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9230769230769231
+    "f1": 1.0
    },
    "missed": {
     "tp": 5,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.8333333333333334,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9090909090909091
+    "f1": 1.0
    },
    "extra": {
-    "tp": 2,
-    "fp": 1,
-    "fn": 1,
-    "precision": 0.6666666666666666,
-    "recall": 0.6666666666666666,
-    "f1": 0.6666666666666666
+    "tp": 3,
+    "fp": 4,
+    "fn": 0,
+    "precision": 0.42857142857142855,
+    "recall": 1.0,
+    "f1": 0.6
    },
    "held_long": {
     "tp": 0,
@@ -1040,55 +1040,164 @@
     "recall": null,
     "f1": null
    }
+  },
+  "mono_round4": {
+   "n_takes": 0
+  },
+  "two_hand_round4": {
+   "n_takes": 0
+  },
+  "drills": {
+   "n_takes": 25,
+   "n_notes": 515,
+   "clean": 17,
+   "n_perfect": 23,
+   "played_pitch_accuracy": null,
+   "failed": [],
+   "error": {
+    "tp": 1,
+    "fp": 10,
+    "fn": 0,
+    "precision": 0.09090909090909091,
+    "recall": 1.0,
+    "f1": 0.16666666666666666
+   },
+   "strict": {
+    "tp": 1,
+    "fp": 10,
+    "fn": 0,
+    "precision": 0.09090909090909091,
+    "recall": 1.0,
+    "f1": 0.16666666666666666
+   },
+   "played": {
+    "tp": 2,
+    "fp": 10,
+    "fn": 0,
+    "precision": 0.16666666666666666,
+    "recall": 1.0,
+    "f1": 0.2857142857142857
+   },
+   "timing": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.0,
+    "recall": null,
+    "f1": 0.0
+   },
+   "goal": {
+    "tp": 2,
+    "fp": 11,
+    "fn": 0,
+    "precision": 0.15384615384615385,
+    "recall": 1.0,
+    "f1": 0.26666666666666666
+   },
+   "wrong_pitch": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null
+   },
+   "missed": {
+    "tp": 1,
+    "fp": 10,
+    "fn": 0,
+    "precision": 0.09090909090909091,
+    "recall": 1.0,
+    "f1": 0.16666666666666666
+   },
+   "extra": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "held_long": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.0,
+    "recall": null,
+    "f1": 0.0
+   },
+   "late": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.0,
+    "recall": null,
+    "f1": 0.0
+   },
+   "restart": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null
+   },
+   "earlier": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null
+   }
   }
  },
  "real_errors": [
-  "5buns-1h-wrong11 RH8 C4 gold=correct pred=wrong_pitch",
   "5chigh-1h-extra-g5 RH4 F5 gold=correct pred=wrong_pitch",
-  "5clow-1h-clean RH13 E3 gold=correct pred=wrong_pitch",
-  "5ode-2h-fast RH10 C4 gold=correct pred=missed",
-  "5twinkle-2h-extralh RH3 G4 gold=correct pred=wrong_pitch",
+  "2ode-1h-wrong extras tp/fp/fn=0/1/0",
   "4ode-1h-extra-d15-quick extras tp/fp/fn=0/0/1",
   "5chigh-1h-extra-g5 extras tp/fp/fn=0/0/1",
   "5chigh-1h-miss6-extra13 extras tp/fp/fn=1/1/0",
   "5ode-2h-late-held9 extras tp/fp/fn=0/1/0",
-  "5twinkle-2h-extralh extras tp/fp/fn=0/0/1"
+  "5twinkle-2h-misslh2 extras tp/fp/fn=0/1/0",
+  "5twinkle-2h-wrong3-late12 extras tp/fp/fn=0/1/0",
+  "5twinkle-2h-wrongrh10 extras tp/fp/fn=0/1/0"
  ],
  "onset_only": {
-  "clean": 26,
+  "clean": 27,
   "n": 27
  },
  "synth": {
   "clean": {
    "n_takes": 26,
    "n_notes": 336,
-   "clean": 25,
+   "clean": 26,
    "n_perfect": 26,
    "played_pitch_accuracy": null,
    "failed": [],
    "error": {
     "tp": 0,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "strict": {
     "tp": 0,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "played": {
     "tp": 0,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "timing": {
     "tp": 0,
@@ -1100,19 +1209,19 @@
    },
    "goal": {
     "tp": 0,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "wrong_pitch": {
     "tp": 0,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "missed": {
     "tp": 0,
@@ -1163,39 +1272,39 @@
     "f1": null
    },
    "n_cases": 26,
-   "exact": 0.9615384615384616,
-   "false_flags": 0.038461538461538464
+   "exact": 1.0,
+   "false_flags": 0.0
   },
   "sub": {
    "n_takes": 1344,
    "n_notes": 20040,
    "clean": 0,
    "n_perfect": 0,
-   "played_pitch_accuracy": 0.9940476190476191,
+   "played_pitch_accuracy": 0.9955290611028316,
    "failed": [],
    "error": {
     "tp": 1344,
-    "fp": 56,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.96,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9795918367346939
+    "f1": 1.0
    },
    "strict": {
-    "tp": 1344,
-    "fp": 56,
-    "fn": 0,
-    "precision": 0.96,
-    "recall": 1.0,
-    "f1": 0.9795918367346939
+    "tp": 1342,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.9985119047619048,
+    "recall": 0.9985119047619048,
+    "f1": 0.9985119047619048
    },
    "played": {
-    "tp": 1344,
-    "fp": 56,
-    "fn": 0,
-    "precision": 0.96,
-    "recall": 1.0,
-    "f1": 0.9795918367346939
+    "tp": 1342,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.9985119047619048,
+    "recall": 0.9985119047619048,
+    "f1": 0.9985119047619048
    },
    "timing": {
     "tp": 0,
@@ -1206,28 +1315,28 @@
     "f1": null
    },
    "goal": {
-    "tp": 1344,
-    "fp": 56,
-    "fn": 0,
-    "precision": 0.96,
-    "recall": 1.0,
-    "f1": 0.9795918367346939
+    "tp": 1342,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.9985119047619048,
+    "recall": 0.9985119047619048,
+    "f1": 0.9985119047619048
    },
    "wrong_pitch": {
-    "tp": 1344,
-    "fp": 56,
-    "fn": 0,
-    "precision": 0.96,
-    "recall": 1.0,
-    "f1": 0.9795918367346939
+    "tp": 1342,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.9985119047619048,
+    "f1": 0.9992553983618764
    },
    "missed": {
     "tp": 0,
-    "fp": 0,
+    "fp": 2,
     "fn": 0,
-    "precision": null,
+    "precision": 0.0,
     "recall": null,
-    "f1": null
+    "f1": 0.0
    },
    "extra": {
     "tp": 0,
@@ -1270,39 +1379,39 @@
     "f1": null
    },
    "n_cases": 1344,
-   "exact": 0.9583333333333334,
-   "false_flags": 0.041666666666666664
+   "exact": 0.9985119047619048,
+   "false_flags": 0.001488095238095238
   },
   "shift": {
    "n_takes": 174,
    "n_notes": 2840,
    "clean": 0,
    "n_perfect": 0,
-   "played_pitch_accuracy": 0.9905838041431262,
+   "played_pitch_accuracy": 0.994328922495274,
    "failed": [],
    "error": {
     "tp": 537,
-    "fp": 23,
+    "fp": 15,
     "fn": 61,
-    "precision": 0.9589285714285715,
+    "precision": 0.9728260869565217,
     "recall": 0.8979933110367893,
-    "f1": 0.927461139896373
+    "f1": 0.9339130434782609
    },
    "strict": {
-    "tp": 531,
-    "fp": 29,
-    "fn": 67,
-    "precision": 0.9482142857142857,
-    "recall": 0.8879598662207357,
-    "f1": 0.917098445595855
+    "tp": 529,
+    "fp": 23,
+    "fn": 69,
+    "precision": 0.9583333333333334,
+    "recall": 0.8846153846153846,
+    "f1": 0.92
    },
    "played": {
-    "tp": 531,
-    "fp": 33,
-    "fn": 67,
-    "precision": 0.9414893617021277,
-    "recall": 0.8879598662207357,
-    "f1": 0.9139414802065404
+    "tp": 529,
+    "fp": 27,
+    "fn": 69,
+    "precision": 0.9514388489208633,
+    "recall": 0.8846153846153846,
+    "f1": 0.9168110918544194
    },
    "timing": {
     "tp": 0,
@@ -1313,24 +1422,24 @@
     "f1": null
    },
    "goal": {
-    "tp": 531,
-    "fp": 33,
-    "fn": 67,
-    "precision": 0.9414893617021277,
-    "recall": 0.8879598662207357,
-    "f1": 0.9139414802065404
+    "tp": 529,
+    "fp": 27,
+    "fn": 69,
+    "precision": 0.9514388489208633,
+    "recall": 0.8846153846153846,
+    "f1": 0.9168110918544194
    },
    "wrong_pitch": {
-    "tp": 531,
-    "fp": 8,
-    "fn": 67,
-    "precision": 0.9851576994434137,
-    "recall": 0.8879598662207357,
-    "f1": 0.9340369393139841
+    "tp": 529,
+    "fp": 0,
+    "fn": 69,
+    "precision": 1.0,
+    "recall": 0.8846153846153846,
+    "f1": 0.9387755102040817
    },
    "missed": {
     "tp": 0,
-    "fp": 21,
+    "fp": 23,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
@@ -1377,8 +1486,8 @@
     "f1": null
    },
    "n_cases": 174,
-   "exact": 0.8333333333333334,
-   "false_flags": 0.1896551724137931
+   "exact": 0.867816091954023,
+   "false_flags": 0.15517241379310345
   },
   "miss_ins_step": {
    "n_takes": 310,
@@ -1389,27 +1498,27 @@
    "failed": [],
    "error": {
     "tp": 310,
-    "fp": 14,
+    "fp": 1,
     "fn": 0,
-    "precision": 0.9567901234567902,
+    "precision": 0.9967845659163987,
     "recall": 1.0,
-    "f1": 0.9779179810725552
+    "f1": 0.998389694041868
    },
    "strict": {
     "tp": 309,
-    "fp": 15,
+    "fp": 2,
     "fn": 1,
-    "precision": 0.9537037037037037,
+    "precision": 0.9935691318327974,
     "recall": 0.9967741935483871,
-    "f1": 0.9747634069400631
+    "f1": 0.9951690821256038
    },
    "played": {
     "tp": 309,
-    "fp": 15,
+    "fp": 2,
     "fn": 1,
-    "precision": 0.9537037037037037,
+    "precision": 0.9935691318327974,
     "recall": 0.9967741935483871,
-    "f1": 0.9747634069400631
+    "f1": 0.9951690821256038
    },
    "timing": {
     "tp": 0,
@@ -1421,15 +1530,15 @@
    },
    "goal": {
     "tp": 309,
-    "fp": 15,
+    "fp": 2,
     "fn": 1,
-    "precision": 0.9537037037037037,
+    "precision": 0.9935691318327974,
     "recall": 0.9967741935483871,
-    "f1": 0.9747634069400631
+    "f1": 0.9951690821256038
    },
    "wrong_pitch": {
     "tp": 0,
-    "fp": 14,
+    "fp": 1,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
@@ -1484,8 +1593,8 @@
     "f1": null
    },
    "n_cases": 310,
-   "exact": 0.9548387096774194,
-   "false_flags": 0.04838709677419355
+   "exact": 0.9967741935483871,
+   "false_flags": 0.0064516129032258064
   },
   "miss_ins_repeat": {
    "n_takes": 310,
@@ -1496,27 +1605,27 @@
    "failed": [],
    "error": {
     "tp": 310,
-    "fp": 14,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.9567901234567902,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9779179810725552
+    "f1": 1.0
    },
    "strict": {
     "tp": 310,
-    "fp": 14,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.9567901234567902,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9779179810725552
+    "f1": 1.0
    },
    "played": {
     "tp": 310,
-    "fp": 14,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.9567901234567902,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9779179810725552
+    "f1": 1.0
    },
    "timing": {
     "tp": 0,
@@ -1528,19 +1637,19 @@
    },
    "goal": {
     "tp": 310,
-    "fp": 14,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.9567901234567902,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9779179810725552
+    "f1": 1.0
    },
    "wrong_pitch": {
     "tp": 0,
-    "fp": 14,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "missed": {
     "tp": 310,
@@ -1591,8 +1700,8 @@
     "f1": null
    },
    "n_cases": 310,
-   "exact": 0.9548387096774194,
-   "false_flags": 0.04516129032258064
+   "exact": 1.0,
+   "false_flags": 0.0
   },
   "miss_del": {
    "n_takes": 284,
@@ -1602,28 +1711,28 @@
    "played_pitch_accuracy": null,
    "failed": [],
    "error": {
-    "tp": 280,
-    "fp": 14,
-    "fn": 4,
-    "precision": 0.9523809523809523,
-    "recall": 0.9859154929577465,
-    "f1": 0.9688581314878892
+    "tp": 279,
+    "fp": 4,
+    "fn": 5,
+    "precision": 0.9858657243816255,
+    "recall": 0.9823943661971831,
+    "f1": 0.9841269841269841
    },
    "strict": {
     "tp": 278,
-    "fp": 16,
+    "fp": 5,
     "fn": 6,
-    "precision": 0.9455782312925171,
+    "precision": 0.9823321554770318,
     "recall": 0.9788732394366197,
-    "f1": 0.9619377162629758
+    "f1": 0.9805996472663139
    },
    "played": {
     "tp": 278,
-    "fp": 16,
+    "fp": 5,
     "fn": 6,
-    "precision": 0.9455782312925171,
+    "precision": 0.9823321554770318,
     "recall": 0.9788732394366197,
-    "f1": 0.9619377162629758
+    "f1": 0.9805996472663139
    },
    "timing": {
     "tp": 0,
@@ -1635,15 +1744,15 @@
    },
    "goal": {
     "tp": 278,
-    "fp": 16,
+    "fp": 5,
     "fn": 6,
-    "precision": 0.9455782312925171,
+    "precision": 0.9823321554770318,
     "recall": 0.9788732394366197,
-    "f1": 0.9619377162629758
+    "f1": 0.9805996472663139
    },
    "wrong_pitch": {
     "tp": 0,
-    "fp": 12,
+    "fp": 1,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
@@ -1698,8 +1807,8 @@
     "f1": null
    },
    "n_cases": 284,
-   "exact": 0.9401408450704225,
-   "false_flags": 0.06690140845070422
+   "exact": 0.971830985915493,
+   "false_flags": 0.028169014084507043
   },
   "extra_score": {
    "n_takes": 284,
@@ -1710,27 +1819,27 @@
    "failed": [],
    "error": {
     "tp": 163,
-    "fp": 12,
+    "fp": 2,
     "fn": 6,
-    "precision": 0.9314285714285714,
+    "precision": 0.9878787878787879,
     "recall": 0.9644970414201184,
-    "f1": 0.9476744186046512
+    "f1": 0.9760479041916168
    },
    "strict": {
     "tp": 163,
-    "fp": 12,
+    "fp": 2,
     "fn": 6,
-    "precision": 0.9314285714285714,
+    "precision": 0.9878787878787879,
     "recall": 0.9644970414201184,
-    "f1": 0.9476744186046512
+    "f1": 0.9760479041916168
    },
    "played": {
     "tp": 278,
-    "fp": 19,
+    "fp": 9,
     "fn": 6,
-    "precision": 0.936026936026936,
+    "precision": 0.9686411149825784,
     "recall": 0.9788732394366197,
-    "f1": 0.9569707401032702
+    "f1": 0.9737302977232924
    },
    "timing": {
     "tp": 0,
@@ -1742,19 +1851,19 @@
    },
    "goal": {
     "tp": 278,
-    "fp": 24,
+    "fp": 14,
     "fn": 6,
-    "precision": 0.9205298013245033,
+    "precision": 0.952054794520548,
     "recall": 0.9788732394366197,
-    "f1": 0.9488054607508533
+    "f1": 0.9652777777777778
    },
    "wrong_pitch": {
     "tp": 163,
-    "fp": 12,
+    "fp": 2,
     "fn": 6,
-    "precision": 0.9314285714285714,
+    "precision": 0.9878787878787879,
     "recall": 0.9644970414201184,
-    "f1": 0.9476744186046512
+    "f1": 0.9760479041916168
    },
    "missed": {
     "tp": 0,
@@ -1805,8 +1914,8 @@
     "f1": null
    },
    "n_cases": 284,
-   "exact": 0.9190140845070423,
-   "false_flags": 0.08450704225352113
+   "exact": 0.954225352112676,
+   "false_flags": 0.04929577464788732
   },
   "extra_dup": {
    "n_takes": 284,
@@ -1817,7 +1926,7 @@
    "failed": [],
    "error": {
     "tp": 0,
-    "fp": 17,
+    "fp": 6,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
@@ -1825,7 +1934,7 @@
    },
    "strict": {
     "tp": 0,
-    "fp": 17,
+    "fp": 6,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
@@ -1833,11 +1942,11 @@
    },
    "played": {
     "tp": 270,
-    "fp": 27,
+    "fp": 16,
     "fn": 14,
-    "precision": 0.9090909090909091,
+    "precision": 0.9440559440559441,
     "recall": 0.9507042253521126,
-    "f1": 0.9294320137693631
+    "f1": 0.9473684210526315
    },
    "timing": {
     "tp": 0,
@@ -1849,15 +1958,15 @@
    },
    "goal": {
     "tp": 270,
-    "fp": 29,
+    "fp": 18,
     "fn": 14,
-    "precision": 0.903010033444816,
+    "precision": 0.9375,
     "recall": 0.9507042253521126,
-    "f1": 0.9262435677530018
+    "f1": 0.9440559440559441
    },
    "wrong_pitch": {
     "tp": 0,
-    "fp": 17,
+    "fp": 6,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
@@ -1912,8 +2021,8 @@
     "f1": null
    },
    "n_cases": 284,
-   "exact": 0.9119718309859155,
-   "false_flags": 0.10211267605633803
+   "exact": 0.9471830985915493,
+   "false_flags": 0.06338028169014084
   },
   "hold": {
    "n_takes": 310,
@@ -1924,51 +2033,51 @@
    "failed": [],
    "error": {
     "tp": 0,
-    "fp": 14,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "strict": {
     "tp": 0,
-    "fp": 14,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "played": {
     "tp": 0,
-    "fp": 14,
+    "fp": 1,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
     "f1": 0.0
    },
    "timing": {
-    "tp": 310,
+    "tp": 309,
     "fp": 0,
-    "fn": 0,
+    "fn": 1,
     "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
+    "recall": 0.9967741935483871,
+    "f1": 0.9983844911147012
    },
    "goal": {
-    "tp": 310,
-    "fp": 14,
-    "fn": 0,
-    "precision": 0.9567901234567902,
-    "recall": 1.0,
-    "f1": 0.9779179810725552
+    "tp": 309,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.9967741935483871,
+    "recall": 0.9967741935483871,
+    "f1": 0.9967741935483871
    },
    "wrong_pitch": {
     "tp": 0,
-    "fp": 14,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "missed": {
     "tp": 0,
@@ -1980,11 +2089,11 @@
    },
    "extra": {
     "tp": 0,
-    "fp": 0,
+    "fp": 1,
     "fn": 0,
-    "precision": null,
+    "precision": 0.0,
     "recall": null,
-    "f1": null
+    "f1": 0.0
    },
    "held_long": {
     "tp": 0,
@@ -1995,12 +2104,12 @@
     "f1": null
    },
    "late": {
-    "tp": 310,
+    "tp": 309,
     "fp": 0,
-    "fn": 0,
+    "fn": 1,
     "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
+    "recall": 0.9967741935483871,
+    "f1": 0.9983844911147012
    },
    "restart": {
     "tp": 0,
@@ -2019,8 +2128,8 @@
     "f1": null
    },
    "n_cases": 310,
-   "exact": 0.9548387096774194,
-   "false_flags": 0.04516129032258064
+   "exact": 0.9967741935483871,
+   "false_flags": 0.0032258064516129032
   },
   "gap": {
    "n_takes": 310,
@@ -2031,51 +2140,51 @@
    "failed": [],
    "error": {
     "tp": 0,
-    "fp": 14,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "strict": {
     "tp": 0,
-    "fp": 14,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "played": {
     "tp": 0,
-    "fp": 16,
+    "fp": 1,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
     "f1": 0.0
    },
    "timing": {
-    "tp": 308,
+    "tp": 309,
     "fp": 0,
-    "fn": 2,
+    "fn": 1,
     "precision": 1.0,
-    "recall": 0.9935483870967742,
-    "f1": 0.9967637540453075
+    "recall": 0.9967741935483871,
+    "f1": 0.9983844911147012
    },
    "goal": {
-    "tp": 308,
-    "fp": 16,
-    "fn": 2,
-    "precision": 0.9506172839506173,
-    "recall": 0.9935483870967742,
-    "f1": 0.9716088328075709
+    "tp": 309,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.9967741935483871,
+    "recall": 0.9967741935483871,
+    "f1": 0.9967741935483871
    },
    "wrong_pitch": {
     "tp": 0,
-    "fp": 14,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "missed": {
     "tp": 0,
@@ -2087,7 +2196,7 @@
    },
    "extra": {
     "tp": 0,
-    "fp": 2,
+    "fp": 1,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
@@ -2102,12 +2211,12 @@
     "f1": 0.0
    },
    "late": {
-    "tp": 308,
+    "tp": 309,
     "fp": 0,
-    "fn": 2,
+    "fn": 1,
     "precision": 1.0,
-    "recall": 0.9935483870967742,
-    "f1": 0.9967637540453075
+    "recall": 0.9967741935483871,
+    "f1": 0.9983844911147012
    },
    "restart": {
     "tp": 0,
@@ -2126,8 +2235,8 @@
     "f1": null
    },
    "n_cases": 310,
-   "exact": 0.9451612903225807,
-   "false_flags": 0.054838709677419356
+   "exact": 0.9935483870967742,
+   "false_flags": 0.0064516129032258064
   },
   "overlap": {
    "n_takes": 240,
@@ -2138,23 +2247,23 @@
    "failed": [],
    "error": {
     "tp": 0,
-    "fp": 14,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "strict": {
     "tp": 0,
-    "fp": 14,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "played": {
     "tp": 0,
-    "fp": 14,
+    "fp": 1,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
@@ -2170,7 +2279,7 @@
    },
    "goal": {
     "tp": 0,
-    "fp": 14,
+    "fp": 1,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
@@ -2178,11 +2287,11 @@
    },
    "wrong_pitch": {
     "tp": 0,
-    "fp": 14,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "missed": {
     "tp": 0,
@@ -2194,11 +2303,11 @@
    },
    "extra": {
     "tp": 0,
-    "fp": 0,
+    "fp": 1,
     "fn": 0,
-    "precision": null,
+    "precision": 0.0,
     "recall": null,
-    "f1": null
+    "f1": 0.0
    },
    "held_long": {
     "tp": 159,
@@ -2233,8 +2342,8 @@
     "f1": null
    },
    "n_cases": 240,
-   "exact": 0.6208333333333333,
-   "false_flags": 0.0625
+   "exact": 0.6583333333333333,
+   "false_flags": 0.008333333333333333
   },
   "stop_early": {
    "n_takes": 52,
@@ -2245,27 +2354,27 @@
    "failed": [],
    "error": {
     "tp": 227,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.9956140350877193,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9978021978021978
+    "f1": 1.0
    },
    "strict": {
     "tp": 227,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.9956140350877193,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9978021978021978
+    "f1": 1.0
    },
    "played": {
     "tp": 227,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.9956140350877193,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9978021978021978
+    "f1": 1.0
    },
    "timing": {
     "tp": 0,
@@ -2277,19 +2386,19 @@
    },
    "goal": {
     "tp": 227,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.9956140350877193,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9978021978021978
+    "f1": 1.0
    },
    "wrong_pitch": {
     "tp": 0,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "missed": {
     "tp": 227,
@@ -2340,39 +2449,39 @@
     "f1": null
    },
    "n_cases": 52,
-   "exact": 0.9807692307692307,
-   "false_flags": 0.019230769230769232
+   "exact": 1.0,
+   "false_flags": 0.0
   },
   "restart": {
    "n_takes": 402,
    "n_notes": 6356,
-   "clean": 382,
+   "clean": 401,
    "n_perfect": 402,
    "played_pitch_accuracy": null,
    "failed": [],
    "error": {
     "tp": 0,
-    "fp": 19,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "strict": {
     "tp": 0,
-    "fp": 19,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "played": {
     "tp": 0,
-    "fp": 19,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "timing": {
     "tp": 0,
@@ -2384,7 +2493,7 @@
    },
    "goal": {
     "tp": 0,
-    "fp": 20,
+    "fp": 1,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
@@ -2392,11 +2501,11 @@
    },
    "wrong_pitch": {
     "tp": 0,
-    "fp": 19,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "missed": {
     "tp": 0,
@@ -2440,27 +2549,27 @@
    },
    "earlier": {
     "tp": 0,
-    "fp": 3,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.0,
+    "precision": null,
     "recall": null,
-    "f1": 0.0
+    "f1": null
    },
    "n_cases": 402,
-   "exact": 0.9502487562189055,
-   "false_flags": 0.04975124378109453,
+   "exact": 0.9975124378109452,
+   "false_flags": 0.0024875621890547263,
    "located": 0.9975124378109452
   },
   "restart_wrong": {
    "n_takes": 372,
    "n_notes": 5804,
-   "clean": 349,
+   "clean": 367,
    "n_perfect": 372,
    "played_pitch_accuracy": null,
    "failed": [],
    "error": {
     "tp": 0,
-    "fp": 23,
+    "fp": 4,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
@@ -2468,7 +2577,7 @@
    },
    "strict": {
     "tp": 0,
-    "fp": 23,
+    "fp": 4,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
@@ -2476,7 +2585,7 @@
    },
    "played": {
     "tp": 0,
-    "fp": 24,
+    "fp": 5,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
@@ -2492,7 +2601,7 @@
    },
    "goal": {
     "tp": 0,
-    "fp": 25,
+    "fp": 6,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
@@ -2500,7 +2609,7 @@
    },
    "wrong_pitch": {
     "tp": 0,
-    "fp": 23,
+    "fp": 4,
     "fn": 0,
     "precision": 0.0,
     "recall": null,
@@ -2539,28 +2648,28 @@
     "f1": 0.0
    },
    "restart": {
-    "tp": 367,
-    "fp": 3,
-    "fn": 5,
-    "precision": 0.9918918918918919,
-    "recall": 0.9865591397849462,
-    "f1": 0.9892183288409704
+    "tp": 368,
+    "fp": 2,
+    "fn": 4,
+    "precision": 0.9945945945945946,
+    "recall": 0.989247311827957,
+    "f1": 0.9919137466307277
    },
    "earlier": {
-    "tp": 366,
-    "fp": 1,
-    "fn": 6,
-    "precision": 0.997275204359673,
-    "recall": 0.9838709677419355,
-    "f1": 0.9905277401894452
+    "tp": 367,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.9865591397849462,
+    "f1": 0.993234100135318
    },
    "n_cases": 372,
-   "exact": 0.9381720430107527,
-   "false_flags": 0.06720430107526881,
-   "located": 0.9865591397849462
+   "exact": 0.9865591397849462,
+   "false_flags": 0.016129032258064516,
+   "located": 0.989247311827957
   }
  },
- "seconds": 166.2,
+ "seconds": 265.8,
  "crashes": 0,
  "crash_examples": []
 }

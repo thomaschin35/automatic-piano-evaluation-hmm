@@ -1,0 +1,32 @@
+# Beethoven, Fur Elise, opening (pickup + 8 bars, first ending), hands together.
+# Written in the scorer's unit with the real eighth note as one beat (sixteenth = 0.5), so a
+# sixteenth late counts like an eighth late in the other pieces; the 3/8 bar is then 3 beats,
+# hence time_signature 3/4 (bar lines every 3 beats). The texture is one unbroken stream of
+# sixteenths shared by the hands: A4 (with LH A2), LH E3, LH A3, then RH C4 E4 A4.
+name = "fur_elise"
+title = "Fur Elise, opening, hands together"
+time_signature = [3, 4]
+bpm = 136
+pickup_beats = 1
+
+[hands]
+RH = [
+  ["E5", 0.5], ["D#5", 0.5],
+  ["E5", 0.5], ["D#5", 0.5], ["E5", 0.5], ["B4", 0.5], ["D5", 0.5], ["C5", 0.5],
+  ["A4", 1.5], ["C4", 0.5], ["E4", 0.5], ["A4", 0.5],
+  ["B4", 1.5], ["E4", 0.5], ["G#4", 0.5], ["B4", 0.5],
+  ["C5", 1.5], ["E4", 0.5], ["E5", 0.5], ["D#5", 0.5],
+  ["E5", 0.5], ["D#5", 0.5], ["E5", 0.5], ["B4", 0.5], ["D5", 0.5], ["C5", 0.5],
+  ["A4", 1.5], ["C4", 0.5], ["E4", 0.5], ["A4", 0.5],
+  ["B4", 1.5], ["E4", 0.5], ["C5", 0.5], ["B4", 0.5],
+  ["A4", 1.5],
+]
+LH = [
+  ["rest", 4],
+  ["A2", 0.5], ["E3", 0.5], ["A3", 0.5], ["rest", 1.5],
+  ["E2", 0.5], ["E3", 0.5], ["G#3", 0.5], ["rest", 1.5],
+  ["A2", 0.5], ["E3", 0.5], ["A3", 0.5], ["rest", 4.5],
+  ["A2", 0.5], ["E3", 0.5], ["A3", 0.5], ["rest", 1.5],
+  ["E2", 0.5], ["E3", 0.5], ["G#3", 0.5], ["rest", 1.5],
+  ["A2", 0.5], ["E3", 0.5], ["A3", 0.5],
+]

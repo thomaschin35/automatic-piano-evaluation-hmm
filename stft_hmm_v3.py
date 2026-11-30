@@ -1161,6 +1161,7 @@ the late verdict. Features come unchanged from stft_features.py.
 """
 from __future__ import annotations
 import argparse
+import dataclasses
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -1265,6 +1266,13 @@ class V3Config:
     soft_restrike_others: float = 0.20    # no other key may show an onset this strong within cluster_gap frames (a struck neighbour leaks into a ringing key)
     repeat_octave_rescue: bool = True  # P1b
     extra_restrike_rise_db: float = 12.0  # P5
+    written_repeat: bool = True        # fix A (drills): a key the score writes twice in a row, struck again while
+    written_repeat_rise_db: float = 2.0   # it still rings, may show only a dip-and-rise of its own level
+    repeat_restruck: bool = True       # fix D (drills): a written repeat's re-strike may rise only 2 dB
+                                       # (written_repeat_rise_db), and a frame after its onset peak
+    double_count_frames: int = 8       # fix B (drills): a lone strike of a key the score never writes twice in a
+    double_count_rise_db: float = 0.0  # row, this soon after its last strike, its fundamental not rising: one
+                                       # loud attack counted twice (its onset curve's second hump)
     extra_gate: bool = False           # P4: disabled — 0.30 soft floor added false extras on c_high without catching new ones
     extra_gate_min_rise_db: float = 6.0   #     (no full attack and a fundamental that barely rose: a thump / resonance)
     extra_soft_salience: float = 0.30     #     a softer strike is still reported when it has both a full attack and that rise
@@ -1492,6 +1500,32 @@ def soft_restrike(bundle, pitch: int, f: int, onset_score: float, cfg: V3Config)
     return True
 
 
+def written_repeats(bundle) -> set[int]:
+    """Keys the score strikes again while the same key is written as sounding just before."""
+    segs = bundle.segments
+    return {p for a, b in zip(segs, segs[1:]) for p in b.onset_pitches if p in a.expected_pitches}
+
+
+def repeat_restrikes(bundle, pitch: int, cfg: V3Config) -> list[int]:
+    """Frames where a ringing key is struck again fast: its own fundamental dips and rises by
+    written_repeat_rise_db (its level may already sit at the recording's ceiling, so the onset score
+    barely moves), with a broadband attack and no other key struck (soft_restrike's tests)."""
+    db = getattr(bundle.audio, "stft_db", None)
+    if db is None:
+        return []
+    n_bins, T = db.shape
+    k = int(round(stft_features.midi_to_frequency(pitch) * (n_bins - 1) * 2 / bundle.audio.sample_rate))
+    if k < 2 or k + 2 >= n_bins or T < 12:
+        return []
+    r = 1 if k * (2.0 ** (1.0 / 12.0) - 1.0) >= 3.0 else 0
+    level = db[k - r:k + r + 1].max(axis=0).astype(np.float64)
+    rise = np.zeros(T)
+    for f in range(6, T - 4):
+        rise[f] = level[f + 1:f + 4].mean() - level[f - 3:f + 1].min()
+    return [f for f in _peaks(rise, cfg.written_repeat_rise_db, cfg.same_pitch_gap)
+            if soft_restrike(bundle, pitch, f, 1.0, cfg)]
+
+
 def key_scales(events: list[Event], cfg: V3Config) -> dict[int, float]:
     """Per key, the factor that brings its strikes to level_reference in this recording.
 
@@ -1558,6 +1592,8 @@ def detect_events(bundle, cfg: V3Config, scales: dict[int, float] | None = None)
         later = onset_frames[onset_frames > f + 1]
         return int(later[0] - f) if later.size else cfg.presence_window + 1
 
+    repeats = written_repeats(bundle) if cfg.repeat_restruck else set()
+    cfg_repeat = dataclasses.replace(cfg, restrike_rise_db=cfg.written_repeat_rise_db)
     for p, onset in bundle.candidate_onset_scores.items():
         pres = bundle.candidate_scores[p]
         for f in _peaks(onset, min(cfg.onset_floor, cfg.restrike_floor), cfg.same_pitch_gap):
@@ -1565,6 +1601,8 @@ def detect_events(bundle, cfg: V3Config, scales: dict[int, float] | None = None)
                 continue
             gain = float(np.clip((float(onset[f]) - cfg.onset_floor) / (cfg.onset_full - cfg.onset_floor), 0.0, 1.0))
             if gain < 1.0 and restruck(bundle, p, f, cfg):
+                gain = 1.0
+            elif gain < 1.0 and p in repeats and any(restruck(bundle, p, g, cfg_repeat) for g in (f, f + 1)):
                 gain = 1.0
             elif gain <= 0.0 and cfg.soft_restrike and soft_restrike(bundle, p, f, float(onset[f]), cfg):
                 gain = 1.0
@@ -1583,6 +1621,22 @@ def detect_events(bundle, cfg: V3Config, scales: dict[int, float] | None = None)
                 cands.append((f, p, s))
                 if gain >= 1.0:
                     full.add((f, p))
+    repeat_only: set[tuple[int, int]] = set()          # candidates found only by the written-repeat rule
+    if cfg.written_repeat:
+        for p in written_repeats(bundle):
+            if p not in bundle.candidate_scores:
+                continue
+            have = [f for f, q, _ in cands if q == p]
+            pres = bundle.candidate_scores[p]
+            for f in repeat_restrikes(bundle, p, cfg):
+                if silent(f) or any(abs(f - g) < cfg.same_pitch_gap for g in have):
+                    continue
+                s = float(np.median(pres[f + 1:min(T, f + 1 + cfg.presence_window)]))
+                if s >= cfg.min_salience:
+                    cands.append((f, p, s))
+                    full.add((f, p))
+                    repeat_only.add((f, p))
+                    have.append(f)
     cands.sort()
     groups: list[list[tuple[int, int, float]]] = []
     for c in cands:
@@ -1635,12 +1689,17 @@ def detect_events(bundle, cfg: V3Config, scales: dict[int, float] | None = None)
         for q in sorted(kept):
             src = next((q - off for off in OVERTONE_OFFSETS
                         if q in confirmed and q - off not in strikes and partial_restrike(q - off, q, frames[q])), None)
-            if src is not None:
+            if src is not None and (frames[q], q) in repeat_only:
+                kept.remove(q)                 # a written-repeat dip that is only a partial of another key: no strike
+                explained[q] = src
+            elif src is not None:
                 kept[kept.index(q)] = src
                 explained[q], strikes[src], frames[src] = src, strikes[q], frames[q]
                 confirmed.add(src)
                 if (frames[q], q) in full:
                     full.add((frames[q], src))
+        if not kept:
+            continue
         fund = {q: fundamental(bundle, q, frames[q]) for q in strikes}
         rise = {q: v[1] for q, v in fund.items() if v is not None}
         phantom: dict[int, int] = {}
@@ -1656,6 +1715,19 @@ def detect_events(bundle, cfg: V3Config, scales: dict[int, float] | None = None)
         primary = sorted(((q, strikes[q]) for q in kept), key=lambda x: (x[0] in phantom, -x[1]))
         events.append(Event(frames[primary[0][0]], strikes, primary, explained, set(strikes) - confirmed,
                             {q for q in strikes if (frames[q], q) in full}, phantom, rise))
+    if cfg.double_count_frames:
+        repeats, last, kept_events = written_repeats(bundle), {}, []
+        for e in events:
+            q = e.pitch
+            if (len(e.primary) == 1 and q in e.full and q not in repeats and q in last
+                    and e.frame - last[q] <= cfg.double_count_frames
+                    and e.rise.get(q, 1e9) <= cfg.double_count_rise_db):
+                continue
+            kept_events.append(e)
+            for k, _ in e.primary:
+                if k in e.full:
+                    last[k] = e.frame
+        events = kept_events
     return events
 
 
@@ -2194,7 +2266,10 @@ def report(an: Analysis, cfg: V3Config | None = None, bundle=None) -> Report:
                 return True
         elif x.salience >= cfg.extra_report_salience:
             return True
-        ref = max((dict(n.primary).get(x.pitch, 0.0) for n in neighbours if n is not None), default=0.0)
+        # fix C (drills): only a neighbour that really struck the key (a full attack, not a jump in the
+        # spectrum at the noise floor) makes a fainter strike of it a repeat
+        ref = max((dict(n.primary).get(x.pitch, 0.0) for n in neighbours
+                   if n is not None and x.pitch in n.full), default=0.0)
         return ref > 0.0 and x.salience >= cfg.restrike_report_ratio * ref
     for e, ev in enumerate(an.events):
         m = matched.get(e)

@@ -13,7 +13,7 @@
 # Put more specific rules first: the first match wins.
 
 # Folders scanned for new recordings (relative to the repo root).
-folders = ["recordings/eval-interviews/raw", "recordings/person3", "recordings/round2", "recordings/round3"]
+folders = ["recordings/eval-interviews/raw", "recordings/person3", "recordings/round2", "recordings/round3", "recordings/round4", "recordings/drills"]
 
 [[rule]]
 key = "cmajor"
@@ -96,3 +96,41 @@ piece = "c_high"
 key = "rests"
 hands = "1h"
 piece = "rests"
+
+# round 4: blind false-positive test set (eval/SHOT_LIST_4.md)
+[[rule]]
+key = "furelise"
+hands = "1h"
+piece = "fur_elise_rh"
+
+[[rule]]
+key = "furelise"
+hands = "2h"
+piece = "fur_elise"
+
+# drills: short cause-targeted pieces for development (eval/DRILLS.md), player digit 7
+
+[[rule]]
+key = "repeat"
+hands = "1h"
+piece = "drill_repeat"
+
+[[rule]]
+key = "semitone"
+hands = "1h"
+piece = "drill_semitone"
+
+[[rule]]
+key = "leap"
+hands = "1h"
+piece = "drill_leap"
+
+[[rule]]
+key = "ring"
+hands = "2h"
+piece = "drill_ring"
+
+[[rule]]
+key = "together"
+hands = "2h"
+piece = "drill_together"

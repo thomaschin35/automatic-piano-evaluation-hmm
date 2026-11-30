@@ -1104,3 +1104,295 @@ where the local tempo wobbles the stray reads as early and becomes an extra.
 Left from round 3: 5chigh-1h-extra-g5 (above), 5twinkle-2h-extralh (real C3 re-strike under G4 read
 as wrong G4), fast repeated C4 seen only as C5 (buns), low E3 heard as E4, ode-2h-fast RH10, a
 phantom-ish G2 extra in ode-2h-late-held9, 4ode-1h-extra-d15-quick (old).
+
+## 2026-11-30 — drills baseline (development set, eval/DRILLS.md; model f31509c, unchanged)
+
+25 drill takes (`7...`, `recordings/drills/`), one per open false-alarm cause, labelled from the
+drill list (no slips noted). Not blind: tuned on. Drills are kept out of every other score
+(`eval/check.py` `real`, synthetic and guarded metrics), reported only as `real.drills` and by
+`python -m eval.round4_report <run> --prefix 7`. Run `20261130-110340_v3_f31509c-dirty`.
+
+| drill | takes | correct notes | FP | FP/100 | clean takes with no flag |
+|---|---|---|---|---|---|
+| repeat (fast repeated notes) | 5 | 145 | 17 | 11.7 | 0/5 |
+| ring (melody over held bass) | 5 | 100 | 3 | 3.0 | 3/5 |
+| semitone (low semitone steps) | 5 | 105 | 2 | 1.9 | 3/5 |
+| leap (high 4ths/5ths/octaves) | 5 | 85 | 1 | 1.2 | 4/4 |
+| together (both hands on related keys) | 5 | 79 | 1 | 1.3 | 3/4 |
+| **all** | 25 | 514 | 24 | 4.7 [3.2-6.9] | 13/23 |
+
+By type: missed 18, extra 5, late 1, wrong pitch 0. Both planned mistakes found with the right type.
+
+Repeat drill (17 of 24): every miss is a re-strike of a key still ringing, played at ~0.21 s per
+eighth. C4 and G4 re-strikes are found; **E4 (9 misses) and C5 (3)** are not. Measured on
+7repeat-1h-clean: the E4 re-strike shows only as a 3-4 dB dip-and-rise of its fundamental (the
+level sits at the recording's ceiling, 0 dB, and frame energy at 1.0, so neither can rise further)
+with an onset score of 0.15-0.19, under both re-strike floors (0.20). A C5 re-strike at 0.41 (just
+over onset_floor 0.40) passes soft_restrike but is never offered to it: the soft rule only runs when
+the gain is exactly 0, so a 0.41 peak gets gain 0.04 and is dropped.
+Tried (scratch copy, not kept): soft_restrike for any gain < 1. Repeat drill 17 -> 15 FP, but 2 new
+false extras on round 3 (5twinkle-2h-extralh, 5twinkle-2h-wronglh4: a ringing bass now reads as
+re-struck). Net zero; rejected.
+Scoreboard (`eval.cli check`, drills excluded) for f31509c vs the accepted v3 board (5440e5b): no
+guarded regression. real.mono goal F1 0.969 -> 0.974, real.all strict F1 0.966 -> 0.993, clean
+takes 49 -> 51. Worse: extra F1 (all 0.889 -> 0.840, two-hand 0.750 -> 0.667), mono_p2 goal 1.000 -> 0.933.
+This is the reference every drill fix is checked against.
+
+## 2026-11-30 — fix A prototype: re-strike of a written repeat (scratch copy, not in the model yet)
+
+Rule: for a key the score strikes again while it is written as sounding just before
+(`written_repeats`), a dip-and-rise of its own fundamental >= `written_repeat_rise_db` (2 dB: mean of
+the next 3 frames minus the min of the last 4) at a broadband attack, with the key sounding before
+and after and no other key struck (`soft_restrike`'s tests), is a full-strength strike. A candidate
+found only this way that the partial re-strike rule would fold into a lower key is dropped instead
+(first version made G4 = C3's 3rd partial in 5twinkle-2h-clean into a false C3 extra, and C5 over
+repeating C4s into a false C4 extra). A "struck within the last second" guard did nothing and was removed.
+
+| | baseline | fix A 2 dB | fix A 3 dB |
+|---|---|---|---|
+| drills FP (all) | 24 | **18** | 19 |
+| repeat drill FP | 17 | 11 | - |
+| clean drill takes with no flag | 13/23 | 14/23 | 13/23 |
+| real takes rounds 1-3 changed | - | **none** | none |
+| synthetic `hold` failing cases | 1 | 22 | 8 |
+| every other guarded / synthetic metric | - | unchanged | - |
+
+Synthetic `hold` fills the pause by looping the 3 frames before the next note
+(`np.resize(src, pause)` in eval/synth.py): the held key's level saws -11.7 -> -15.2 -> -19.1 -> -11.7
+dB every 3 frames (3ode-1h-clean1, note 14), which fix A reads, correctly, as re-strikes. A real
+held key decays smoothly. Remaining repeat misses: 7repeat-1h-clean-fast is played at ~0.16 s per
+note = 7 frames = `same_pitch_gap`, the front end's limit for two strikes of one key (6 of the 11).
+
+## 2026-11-30 — fix A kept (2 dB) + synthetic `hold` made flat
+
+Test change (eval/synth.py): synthetic `hold` now holds the single last frame before the next note
+flat for the pause, instead of looping 3 frames (sawtooth). A faded hold was tried and dropped: the
+level jumps back up where the recording resumes (another fake dip-and-rise; 1 new failure with fix A).
+This changes the test for every model; the accepted board's `synth.hold` numbers are from the old hold.
+
+Fix A applied to `stft_hmm_v3.py` (`written_repeat`, `written_repeat_rise_db` 2.0). Run
+`20261130-132654_v3_f31509c-dirty`.
+
+| | f31509c | + fix A |
+|---|---|---|
+| drills FP (all) | 24 | **18** (repeat 17 -> 11) |
+| clean drill takes | 13/23 | 14/23 |
+| real takes rounds 1-3 changed | - | none |
+| synthetic `hold` failing (flat hold) | 1 | 1 (same case, 5chigh-1h-clean note 12) |
+| synthetic `miss_del` exact / strict recall | 0.975 / 0.982 | 0.972 / 0.979 |
+| every other guarded / synthetic metric | - | unchanged |
+
+The one `miss_del` loss is a splice artifact: 4ode-1h-clean-verysoft with its 2nd E4 cut out. At the
+join E4 goes -23.1, -25.9, then -19.8 dB (the louder tail of the removed strike), a 6 dB rise fix A
+reads as the missing re-strike. A player who skips a repeat leaves no such rise.
+Drill false alarms left (18): missed 12, extra 5, late 1. Next: loud double-counted keys and B3 extras.
+
+## 2026-11-30 — fix B: one loud strike counted twice
+
+Three drill extras were one loud attack seen twice: the same key "struck" again exactly 7 frames
+(0.16 s, `same_pitch_gap`) later with no rise of its own fundamental (E5 -0.4 dB in
+7leap-1h-mistake-extra7, C5 -6.2 in 7ring-2h-clean-bassloud, F2 -0.2 in 7together-2h-clean-bassloud).
+Rise alone can't separate them: real re-strikes in the repeat drill rise -4.5 to +2.9 dB. But every
+other no-rise repeat in all 178 takes is on a key the score writes twice in a row (Ode D4, Buns C4/D4).
+Rule (`double_count_frames` 8, `double_count_rise_db` 0): a lone full strike of a key the score never
+writes twice in a row, <= 8 frames after its last strike, with rise <= 0 dB, is dropped.
+Run `20261130-134320_v3_f31509c-dirty`.
+
+| | fix A | + fix B |
+|---|---|---|
+| drills FP (all) | 18 | **15** (extra 5 -> 2) |
+| clean drill takes | 14/23 | 15/23 |
+| takes changed | - | only the 3 above (planned E5 extra still found) |
+| guarded / synthetic check | - | identical |
+
+Risk: a real accidental double tap under 0.19 s on a non-repeated key, with no fundamental rise,
+would be dropped; no recording has one. Left (15): missed 12 (7 fast-repeat resolution limit),
+B3 extras 2 (semitone slow / legato), late 1.
+
+## 2026-11-30 — B3 extras diagnosed (fix C proposed, not applied)
+
+`7semitone-1h-clean-slow` (12.75 s) and `-legato` (13.68 s): a lone B3 at salience 0.30, not a full
+attack, between A#2 and A2. B3's onset and presence are 0 there; its fundamental sits at the noise
+floor (-51 to -60 dB, a real strike reads ~-23), and a 6 dB wobble passed `raw_strikes`. 0.30 is under
+`extra_report_salience` (0.40), but `clear()` also reports a fainter repeat of a neighbouring note's
+key, and the neighbouring A#2 event carries the same noise B3 (0.30, not full) in its primary.
+Proposed fix C: that repeat path counts a neighbour only if it struck the key at full strength
+(`x.pitch in n.full`). Rejected: an absolute level floor for spectrum-jump strikes (548 raw-only
+strikes across all takes reach down to -77 dB, some likely real, e.g. C6 in the leap takes).
+
+## 2026-11-30 — fix C: a noise-floor key can't vouch for itself (B3 extras)
+
+Applied as proposed above: `clear()`'s "fainter repeat of a neighbouring note's key" path counts a
+neighbour only if it struck that key at full strength (`x.pitch in n.full`). Run
+`20261130-140236_v3_f31509c-dirty`.
+
+| | fix B | + fix C |
+|---|---|---|
+| drills FP (all) | 15 | **13** (extra 2 -> 0) |
+| clean drill takes | 15/23 | 17/23 |
+| takes changed | - | only 7semitone-1h-clean-slow and -legato |
+| real / guarded metrics | - | unchanged |
+| synthetic `gap` exact / late recall | 0.990 / 0.994 | 0.994 / 0.997 (better) |
+
+Risk: a real faint double tap is no longer reported when the neighbouring note shows that key only
+at the noise floor.
+
+### Drill false alarms by recording (for listening)
+
+Files are `recordings/drills/<take>.m4a`. Times are in the recording's own seconds. A missed note has
+no time of its own, so it is located between the detected notes on either side.
+
+**Open (13, model after fix C):**
+
+| Take | Note | Flag | Where | Cause |
+|---|---|---|---|---|
+| 7repeat-1h-clean-fast | RH6 E4 | missed | 1.42-1.76 s | 5b: repeat at 0.16 s, the 7-frame resolution limit |
+| 7repeat-1h-clean-fast | RH8 E4 | missed | 1.76-2.09 s | 5b |
+| 7repeat-1h-clean-fast | RH12 G4 | missed | 2.41-2.69 s | 5b |
+| 7repeat-1h-clean-fast | RH15 C5 | missed | 2.88-3.18 s | 5b |
+| 7repeat-1h-clean-fast | RH22 E4 | missed | 3.99-4.34 s | 5b |
+| 7repeat-1h-clean-fast | RH26 C4 | late | 4.99 s | 5b |
+| 7repeat-1h-clean-fast | RH27 C4 | missed | 4.99-5.29 s | 5b |
+| 7repeat-1h-clean-soft | RH16 C5 | missed | 3.90-4.37 s | not traced (soft repeat) |
+| 7repeat-1h-clean-soft | RH28 C4 | missed | 6.57-7.01 s | not traced (soft repeat) |
+| 7repeat-1h-clean-staccato | RH24 E4 | missed | 5.90-6.36 s | not traced |
+| 7repeat-1h-clean | RH24 E4 | missed | 5.99-6.43 s | not traced |
+| 7ring-2h-clean-bassloud | RH13 C5 | missed | ~12.42 s (11.42-13.33) | not traced (C5 = loud C3's 4th partial?) |
+| 7ring-2h-clean-release | RH1 C4 | missed | ~0.79 s (first note) | not traced |
+
+Also flagged, not in the headline count: 7leap-1h-clean-loud RH11 G5 `held_long` at 13.33 s.
+
+**Fixed so far (11):**
+
+| Take | Note | Flag | Where | Cause, fix |
+|---|---|---|---|---|
+| 7repeat-1h-clean | RH6 E4, RH8 E4, RH16 C5 | missed | 2.48, 2.88, 4.46 s | 5: re-strike of a ringing key, fix A |
+| 7repeat-1h-clean-loud | RH4 C4, RH6 E4, RH22 E4 | missed | 1.65, 2.07, 5.71 s | 5, fix A |
+| 7leap-1h-mistake-extra7 | E5 after RH15 | extra | 16.60 s | 10: one loud strike counted twice, fix B (the planned E5 at 7.48 s is still found) |
+| 7ring-2h-clean-bassloud | C5 after RH4 | extra | 4.04 s | 10, fix B |
+| 7together-2h-clean-bassloud | F2 after LH6 | extra | 12.24 s | 10, fix B |
+| 7semitone-1h-clean-slow | B3 after RH13 | extra | 13.79 s | 11: noise-floor key vouches for itself, fix C |
+| 7semitone-1h-clean-legato | B3 after RH15 | extra | 14.74 s | 11, fix C |
+
+Causes 5, 5b, 10, 11 are described in the entries above (fix A, fix B, B3 diagnosis).
+
+## 2026-11-30 — the 6 untraced drill misses, traced (no model change)
+
+Model after fix C. "Event time" is the model's clock (processed audio starts at the first sound);
+the recording time is about 0.65-1.3 s later (offset per take below).
+
+| Take (offset) | Note | Recording time | What the signals show | Cause |
+|---|---|---|---|---|
+| 7repeat-1h-clean (+1.32 s) | RH24 E4 | 5.99-6.43 s | 4th E4: onset peaks 0.33 at 4.88 s event time; the fundamental rises only 1.5 dB by then but 3.5 dB one frame later (`restruck` false at the peak, true at 4.90). Fix A's dip-and-rise path is blocked by `soft_restrike`'s broadband test (0.33-0.35, needs 0.5) | **12: re-strike's fundamental rises a frame after its onset peak** |
+| 7repeat-1h-clean-soft (+0.76 s) | RH28 C4 | 6.57-7.01 s (event 6.04 s) | Detected, but onset 0.50 -> strike gain 0.4 -> salience 0.28, under the 0.30 a note needs. `restruck` would make it full: rise **2.9 dB** (needs 3), energy +0.29 (ok). Fix A can't add it: a same-key candidate already sits there | **13: re-strike rise just under 3 dB** |
+| 7repeat-1h-clean-soft (+0.76 s) | RH16 C5 | 3.90-4.37 s (event ~3.34 s) | 4th C5: onset 0.27, fundamental *falls* (-25.9 -> -27.2 dB), frame energy 0.03 (near silence) | **listen**: played very softly or not at all? |
+| 7repeat-1h-clean-staccato (+0.65 s) | RH24 E4 | 5.90-6.36 s (event ~5.50 s) | 4th E4: onset 0.18, fundamental -17.1 -> -15.6 dB (1.5 dB), energy 0.18. After a staccato release a real strike should rise far more | **listen**: very soft or missing? |
+| 7ring-2h-clean-bassloud (+1.11 s) | RH13 C5 | ~12.42 s (event 11.31 s) | RH C5 struck with LH C3 (loud): the event is C3 alone, C5 listed as explained by C3 (its 4th partial) | **7: other hand on the sub-harmonic** (open since round 3) |
+| 7ring-2h-clean-release (+0.74 s) | RH1 C4 | ~0.79 s (event 0.05 s) | First chord C3+C4: event 0 is C3 alone; a weak C4 (0.30, no full attack, +9 dB) follows 0.11 s later and isn't taken as the note. First frame, so there is no "before" to judge an octave attack against | **7** (octave, at the very start) |
+
+Proposed fix D (causes 12, 13; both keys are written repeats): for a key the score writes twice in a
+row, `restruck` is also tried one frame after the onset peak and needs `written_repeat_rise_db` (2 dB)
+instead of 3. Not applied. Causes 7 (2 misses) and the two "listen" cases left for now.
+
+## 2026-11-30 — fix D: a written repeat's re-strike, 2 dB and one frame late (causes 12, 13)
+
+For a key the score writes twice in a row (`written_repeats`), a candidate whose onset gives it less
+than full strength is made full when `restruck` passes at the onset peak **or one frame after**, with
+`written_repeat_rise_db` (2 dB) instead of `restrike_rise_db` (3 dB). Config `repeat_restruck`.
+Run `20261130-143529_v3_f31509c-dirty`.
+
+| | fix C | + fix D |
+|---|---|---|
+| drills FP (all) | 13 | **11** (missed 12 -> 10) |
+| clean drill takes | 17/23 | 18/23 |
+| notes changed | - | only 7repeat-1h-clean RH24 E4 (5.99-6.43 s) and 7repeat-1h-clean-soft RH28 C4 (6.57-7.01 s), both missed -> correct |
+| real / guarded metrics | - | unchanged |
+| synthetic | - | `restart_wrong.located` 0.987 -> 0.989, rest unchanged |
+
+Risk: on repeated keys, a 2 dB wobble of a ringing key with a weak onset peak now counts as a strike.
+
+### Drill false alarms still open (11)
+
+| Take | Note | Flag | Recording time | Cause |
+|---|---|---|---|---|
+| 7repeat-1h-clean-fast | RH6 E4, RH8 E4, RH12 G4, RH15 C5, RH22 E4, RH27 C4 | missed | 1.42-1.76, 1.76-2.09, 2.41-2.69, 2.88-3.18, 3.99-4.34, 4.99-5.29 s | 5b: 0.16 s repeats, resolution limit |
+| 7repeat-1h-clean-fast | RH26 C4 | late | 4.99 s | 5b |
+| 7repeat-1h-clean-soft | RH16 C5 | missed | 3.90-4.37 s | listen: no rise, near silence |
+| 7repeat-1h-clean-staccato | RH24 E4 | missed | 5.90-6.36 s | listen: 1.5 dB rise only |
+| 7ring-2h-clean-bassloud | RH13 C5 | missed | ~12.42 s | 7: erased as loud C3's 4th partial |
+| 7ring-2h-clean-release | RH1 C4 | missed | ~0.79 s | 7: erased as C3's octave on the first chord |
+
+Drill total so far: 24 -> 11 (fixes A-D); no real round 1-3 take changed by any of them.
+
+## 2026-11-30 15:17  2026-11-30 — accepted scoreboard: f31509c + fixes A-D, flat synthetic hold (development frozen)
+
+```
+SCOREBOARD  model=v3  (265.8s)
+
+goal = all five classes: what was played (wrong, missed, extra) + when (late, held too long)
+REAL TAKES        takes notes | goal F1 played timing | strict P     R    F1 | wrong missed extra  late  held | clean
+  all               153  2252 |   0.96   0.95   1.00 |       0.99  1.00  0.99 |  0.99  1.00  0.84  1.00   -   | 51/51
+  mono              116  1543 |   0.97   0.97   1.00 |       0.98  1.00  0.99 |  0.98  1.00  0.89  1.00   -   | 37/37
+  two_hand           37   709 |   0.94   0.90   1.00 |       1.00  1.00  1.00 |  1.00  1.00  0.67  1.00   -   | 14/14
+  mono_p1             8    99 |   1.00   1.00    -   |       1.00  1.00  1.00 |  1.00  1.00   -     -     -   | 6/6
+  mono_p2             8   106 |   0.93   0.92   1.00 |       1.00  1.00  1.00 |  1.00  1.00  0.00  1.00   -   | 5/5
+  mono_p3            27   328 |   1.00   1.00   1.00 |       1.00  1.00  1.00 |  1.00  1.00  1.00  1.00   -   | 9/9
+  mono_round2        46   550 |   0.99   0.98   1.00 |       1.00  1.00  1.00 |  1.00  1.00  0.95  1.00   -   | 9/9
+  two_hand_p3         6   108 |   1.00   1.00   1.00 |       1.00  1.00  1.00 |  1.00  1.00  1.00  1.00   -   | 2/2
+  mono_round3        25   444 |   0.93   0.90   1.00 |       0.91  1.00  0.95 |  0.91  1.00  0.80  1.00   -   | 7/7
+  two_hand_round3    24   480 |   0.92   0.88   1.00 |       1.00  1.00  1.00 |  1.00  1.00  0.60  1.00   -   | 7/7
+  drills             25   515 |   0.27   0.29   0.00 |       0.09  1.00  0.17 |   -    0.17  1.00  0.00  0.00 | 17/23
+  mono counts, found/false/not found: wrong=28/1/0  missed=27/0/0  extra=17/2/2  late=23/0/0  held=0/0/0  restart=10/0/0  before-restart mistakes=1/0/0
+
+ONSET-ONLY (pitch term off): 27/27 clean monophonic takes still flag nothing
+
+SYNTHETIC (clean mono takes)  cases | exact | strict P     R    F1 | extra R  late R | false flags/case
+  clean                          26 |  1.00 |        -     -     -   |    -       -   | 0.00
+  sub                          1344 |  1.00 |       1.00  1.00  1.00 |    -       -   | 0.00
+  shift                         174 |  0.87 |       0.96  0.88  0.92 |    -       -   | 0.16
+  miss_ins_step                 310 |  1.00 |       0.99  1.00  1.00 |    -       -   | 0.01
+  miss_ins_repeat               310 |  1.00 |       1.00  1.00  1.00 |    -       -   | 0.00
+  miss_del                      284 |  0.97 |       0.98  0.98  0.98 |    -       -   | 0.03
+  extra_score                   284 |  0.95 |       0.99  0.96  0.98 |   1.00     -   | 0.05
+  extra_dup                     284 |  0.95 |       0.00   -    0.00 |   0.95     -   | 0.06
+  hold                          310 |  1.00 |        -     -     -   |    -      1.00 | 0.00
+  gap                           310 |  0.99 |        -     -     -   |    -      1.00 | 0.01
+  overlap                       240 |  0.66 |        -     -     -   |    -       -   | 0.01
+  stop_early                     52 |  1.00 |       1.00  1.00  1.00 |    -       -   | 0.00
+  restart                       402 |  1.00 |        -     -     -   |    -       -   | 0.00 | restart located  1.00
+  restart_wrong                 372 |  0.99 |       0.00   -    0.00 |    -       -   | 0.02 | restart located  0.99 | before-restart mistake P  1.00 R  0.99
+
+REAL-TAKE DISAGREEMENTS (9)
+  5chigh-1h-extra-g5 RH4 F5 gold=correct pred=wrong_pitch
+  2ode-1h-wrong extras tp/fp/fn=0/1/0
+  4ode-1h-extra-d15-quick extras tp/fp/fn=0/0/1
+  5chigh-1h-extra-g5 extras tp/fp/fn=0/0/1
+  5chigh-1h-miss6-extra13 extras tp/fp/fn=1/1/0
+  5ode-2h-late-held9 extras tp/fp/fn=0/1/0
+  5twinkle-2h-misslh2 extras tp/fp/fn=0/1/0
+  5twinkle-2h-wrong3-late12 extras tp/fp/fn=0/1/0
+  5twinkle-2h-wrongrh10 extras tp/fp/fn=0/1/0
+```
+
+## 2026-11-30 — development frozen; next is round 4 (blind)
+
+Model: f31509c + fixes A-D (`written_repeat`, `double_count_frames`, fix C in `clear()`,
+`repeat_restruck`). The scoreboard above is the accepted board (`--force`: the only guarded drops are
+f31509c's own, already logged: extra F1 all 0.889 -> 0.840, two-hand 0.750 -> 0.667; mono_p2 goal
+1.000 -> 0.933). Synthetic `hold` is the flat version from here on.
+
+Where it stands on development data: real mono goal F1 0.974, two-hand 0.935; drills 24 -> 11 FP.
+Fixes A-D changed no real round 1-3 take: the dev scores are saturated and only a blind round can
+say whether the rules generalize (round 3: dev 0.99, blind 0.61).
+
+Known limits, accepted (not to be tuned on round 4):
+- **5b, fast repeats:** two strikes of one key closer than 7 frames (0.16 s, about sixteenths at
+  94 bpm) can't both be detected (`same_pitch_gap`). The pieces in scope rarely go that fast.
+- **7, other hand on the sub-harmonic:** a melody key struck together with a loud bass key 1-2
+  octaves below can be filed as its partial (drills: ring-bassloud RH13 C5, ring-release RH1 C4).
+- Two drill notes may not have been played (soft RH16 C5, staccato RH24 E4): to be checked by ear;
+  if so they are label fixes.
+
+Next: record round 4 per eval/SHOT_LIST_4.md (44 takes, prefix 6), label, run
+`.venv/bin/python -m eval.round4_report <run>` once, and report it with its CIs. No model change
+after the round-4 run is scored.
