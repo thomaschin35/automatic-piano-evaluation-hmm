@@ -235,7 +235,6 @@
       <span><i style="background:var(--bad-bg);border-color:var(--bad)"></i>wrong note (the key you played is shown)</span>
       <span><i style="background:var(--miss-bg);border-color:var(--miss);border-style:dashed"></i>missed</span>
       <span><i style="box-shadow:0 0 0 2.5px var(--late);border-color:transparent"></i>started late</span>
-      <span><i style="border-color:var(--line);border-bottom:4px solid var(--held)"></i>held too long (key not let go when the next note came)</span>
     </div>
     <h2 style="margin-top:22px">What to work on</h2>
     <ul class="fb" id="feedback"></ul>
@@ -439,7 +438,7 @@ function render(r) {
     + (r.attempts.length > 1 ? ` · ${r.attempts.length} attempts, each note graded on the last attempt that reached it` : "");
   const chip = (label, n, cls) => `<span class="chip ${n ? cls : ""}"><b>${n}</b> ${label}</span>`;
   $("chips").innerHTML = `<span class="chip ok"><b>${s.correct}</b> correct</span>` + chip("wrong note", s.wrong_pitch, "bad")
-    + chip("missed", s.missed, "bad") + chip("late", s.late, "late") + chip("held too long", s.held_long, "late") + chip("extra", s.extra, "bad") + chip("went back", s.restarts, "late");
+    + chip("missed", s.missed, "bad") + chip("late", s.late, "late") + chip("extra", s.extra, "bad") + chip("went back", s.restarts, "late");
   renderTimeline(r);
   $("raw").textContent = r.report_text;
   $("results").hidden = false;
@@ -525,8 +524,8 @@ function rollHTML(r, view, attN, badges) {
         const tip = n.label === "wrong_pitch" ? `played ${n.played} instead of ${n.pitch}${n.corrected ? ", then corrected" : ""}`
           : n.label === "missed" ? `${n.pitch} was not played` : `${n.pitch} correct`;
         const body = n.label === "wrong_pitch" ? `<span><small>${n.pitch}</small>${n.played}</span>` : n.pitch;
-        html += `<div class="n ${n.label}${n.late ? " late" : ""}${n.held_long ? " held_long" : ""}" data-m="${m}" data-a="${attN}" data-t="${n.time_s ?? ""}"
-          style="${pos}" title="${esc(where(n, two) + ": " + tip + (n.late ? `, ${fmt(n.late_beats)} beats late` : "") + (n.held_long ? ", held too long" : ""))}">${body}${bd}</div>`;
+        html += `<div class="n ${n.label}${n.late ? " late" : ""}" data-m="${m}" data-a="${attN}" data-t="${n.time_s ?? ""}"
+        style="${pos}" title="${esc(where(n, two) + ": " + tip + (n.late ? `, ${fmt(n.late_beats)} beats late` : ""))}">${body}${bd}</div>`;
       }
       html += "</div>";
     }
@@ -593,7 +592,6 @@ function showView(v) {
       if (n.late) items.push(["late", "Late", `${where(n, two)}: ${n.pitch} started ${fmt(n.late_beats)} beats late`
         + ({ held: " (the previous key was held down)", paused: " (after a pause)",
              "hands not together": " (the hands did not play together)" }[n.late_reason] || "") + ".", n.time_s, n.measure, a.n]);
-      if (n.held_long) items.push(["held", "Held too long", `${where(n, two)}: ${n.pitch} was still held down when the next note was played. Let it go on time.`, n.time_s, n.measure, a.n]);
     }
     for (const x of r.extras.filter(x => x.attempt === a.n))
       items.push(["extra", "Extra note", `${x.pitch} is not in the score (played ${x.after ? `after the ${x.after.pitch} at ${atBar(x.after)}` : "before the first note"}).`, x.time_s, x.after?.measure, a.n]);
