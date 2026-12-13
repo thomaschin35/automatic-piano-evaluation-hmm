@@ -1,0 +1,30 @@
+# Round 4 (new piece, early intermediate): Minuet in G (Petzold), bars 1-8, hands together.
+# Right hand as in minuet_g_rh.toml. Left hand simplified (not Petzold's bass): one held note
+# per bar, then D4 B3 G3 in bar 7. C4 in bar 3 sits an octave under the RH C5; D3 in bar 8 has
+# the RH A4 as its 3rd partial.
+name = "minuet_g"
+title = "Minuet in G, bars 1-8, hands together (simple bass)"
+time_signature = [3, 4]
+bpm = 100
+
+[hands]
+RH = [
+  ["D5", 1], ["G4", 0.5], ["A4", 0.5], ["B4", 0.5], ["C5", 0.5],
+  ["D5", 1], ["G4", 1], ["G4", 1],
+  ["E5", 1], ["C5", 0.5], ["D5", 0.5], ["E5", 0.5], ["F#5", 0.5],
+  ["G5", 1], ["G4", 1], ["G4", 1],
+  ["C5", 1], ["D5", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5],
+  ["B4", 1], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5], ["G4", 0.5],
+  ["F#4", 1], ["G4", 0.5], ["A4", 0.5], ["B4", 0.5], ["G4", 0.5],
+  ["A4", 3],
+]
+LH = [
+  ["G3", 3],
+  ["B3", 3],
+  ["C4", 3],
+  ["B3", 3],
+  ["A3", 3],
+  ["G3", 3],
+  ["D4", 1], ["B3", 1], ["G3", 1],
+  ["D3", 3],
+]

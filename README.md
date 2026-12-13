@@ -134,4 +134,4 @@ Moving every parameter by **-25% and +25%** one at a time confirms that the new 
 .venv/bin/python -m eval.cli check --model v3
 ```
 
-For UI setup and historical phase logs, see [ui/README.md](ui/README.md), [HANDOFF.md](HANDOFF.md), and [eval/V3_LOG.md](eval/V3_LOG.md).
+For UI setup, see [ui/README.md](ui/README.md).

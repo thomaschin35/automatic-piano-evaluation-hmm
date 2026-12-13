@@ -1,0 +1,10 @@
+# Generated from 'labels_manual_errors.csv' by `python -m eval.cli import-sheet`.
+# Edit the shared sheet and re-import rather than editing this file.
+piece = "greensleeves"
+perfect = false
+
+[[error]]
+after = "RH22"
+type = "extra"
+played = "D5"
+comment = "round 4 shot list"

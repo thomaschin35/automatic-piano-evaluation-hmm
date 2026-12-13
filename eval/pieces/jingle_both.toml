@@ -1,0 +1,28 @@
+# Round 4 (new piece, beginner): Jingle Bells chorus (8 bars) with a simple left hand (two half notes a bar).
+# Bars 5-6 have quick repeats (F F F. F, E E E E): eighths about 0.3 s apart.
+name = "jingle_both"
+title = "Jingle Bells chorus, hands together"
+time_signature = [4, 4]
+bpm = 100
+
+[hands]
+RH = [
+  ["E4", 1], ["E4", 1], ["E4", 2],
+  ["E4", 1], ["E4", 1], ["E4", 2],
+  ["E4", 1], ["G4", 1], ["C4", 1.5], ["D4", 0.5],
+  ["E4", 4],
+  ["F4", 1], ["F4", 1], ["F4", 1.5], ["F4", 0.5],
+  ["F4", 1], ["E4", 1], ["E4", 1], ["E4", 0.5], ["E4", 0.5],
+  ["E4", 1], ["D4", 1], ["D4", 1], ["E4", 1],
+  ["D4", 2], ["G4", 2],
+]
+LH = [
+  ["C3", 2], ["G3", 2],
+  ["C3", 2], ["G3", 2],
+  ["C3", 2], ["G3", 2],
+  ["C3", 2], ["G3", 2],
+  ["F3", 2], ["A3", 2],
+  ["C3", 2], ["G3", 2],
+  ["G3", 2], ["B3", 2],
+  ["G3", 4],
+]

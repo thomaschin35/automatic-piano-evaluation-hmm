@@ -2,6 +2,7 @@
 round4_report.py
 The final-result tables for the blind false-positive test (eval/SHOT_LIST_4.md), from one saved run.
 Written before round 4 was recorded, so the analysis is fixed in advance.
+Round 4 uses only new pieces (mary, auclair, green, minuet, jingle, brahms, grace, furelise).
 
     .venv/bin/python -m eval.round4_report                 # newest run in eval/runs
     .venv/bin/python -m eval.round4_report <run name>
@@ -20,7 +21,9 @@ from collections import defaultdict
 from eval.runs import RUNS_DIR, resolve_run
 
 TYPES = ("wrong_pitch", "missed", "extra", "late")
-REGISTER = {"clow": "low", "chigh": "high", "furelise": "wide (E2-E5)"}
+LEVEL = {"mary": "1 beginner", "auclair": "1 beginner", "jingle": "1 beginner", "brahms": "1 beginner",
+         "green": "2 late beginner", "grace": "2 late beginner",
+         "minuet": "3 early intermediate", "furelise": "3 early intermediate"}
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -43,7 +46,7 @@ def tags(take_id: str) -> dict[str, str]:
             "tempo": next((w for w in ("slow", "fast") if w in words), "normal"),
             "dynamics": next((w for w in ("soft", "loud", "bassloud") if w in words), "normal"),
             "touch": next((w for w in ("staccato", "legato", "release") if w in words), "normal"),
-            "register": REGISTER.get(t[0], "middle (C4-C5)"),
+            "level": LEVEL.get(t[0], "other"),
             "player/phone": "second" if "p2" in words else "usual",
             "pedal": "pedal" if "pedal" in words else "no pedal"}
 
@@ -73,15 +76,16 @@ def main(argv=None) -> int:
         passed = sum(by_take[t]["goal"]["fp"] == 0 for t in clean)
         lo, hi = wilson(fp, n)
         rec = f"{tp}/{tp + fn}" if tp + fn else "-"
+        f1 = f"{2 * tp / (2 * tp + fp + fn):.2f}" if tp + fn else "-"
         return (f"  {name:<26}{len(ts):>6}{n:>8}{fp:>6}{100 * fp / max(n, 1):>8.1f}  [{100 * lo:4.1f}-{100 * hi:4.1f}]"
-                f"{f'{passed}/{len(clean)}':>9}{rec:>9}")
+                f"{f'{passed}/{len(clean)}':>9}{rec:>9}{f1:>9}")
 
     head = [t for t in takes if tags(t)["pedal"] == "no pedal"]
     print(("ROUND 4 (blind false-positive test)" if prefix == "6" else f"Takes {prefix}... (development, not blind)")
           + f"  run {run.name}")
-    print(f"  {'group':<26}{'takes':>6}{'notes':>8}{'FP':>6}{'FP/100':>8}  {'95% CI':<11}{'clean ok':>9}{'found':>9}")
+    print(f"  {'group':<26}{'takes':>6}{'notes':>8}{'FP':>6}{'FP/100':>8}  {'95% CI':<11}{'clean ok':>9}{'found':>9}{'goal F1':>9}")
     print(row("ALL (headline, no pedal)", head))
-    for dim in ("piece", "hands", "kind", "tempo", "dynamics", "touch", "register", "player/phone"):
+    for dim in ("piece", "hands", "level", "kind", "tempo", "dynamics", "touch", "player/phone"):
         print(f"  -- by {dim}")
         groups = defaultdict(list)
         for t in head:
@@ -96,7 +100,8 @@ def main(argv=None) -> int:
           ", ".join(f"{k} {sum(by_take[t][k]['fp'] for t in head)}" for k in TYPES))
     print("FP = flags where the label says the note was fine, including a real mistake given the wrong type;"
           "\nFP/100 = per 100 correctly played notes (extras counted against the same notes);"
-          "\nclean ok = takes played correctly with no flag at all; found = labelled mistakes found, with the right type.")
+          "\nclean ok = takes played correctly with no flag at all; found = labelled mistakes found, with the right type;"
+          "\ngoal F1 = 2TP / (2TP + FP + FN) over the four mistake types (needs at least one labelled mistake).")
     print("\nTakes with a false alarm:")
     for t in head + pedal:
         b = by_take[t]

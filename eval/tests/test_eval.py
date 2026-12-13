@@ -44,7 +44,9 @@ class TestPieces(unittest.TestCase):
                                        "ode_melody", "ode_harmony", "canon_lh", "canon_both",
                                        "twinkle", "twinkle_both", "buns", "frere", "c_low", "c_high", "rests",
                                        "fur_elise", "fur_elise_rh", "drill_repeat", "drill_semitone",
-                                       "drill_leap", "drill_ring", "drill_together"})
+                                       "drill_leap", "drill_ring", "drill_together",
+                                       "mary", "au_clair", "greensleeves", "minuet_g_rh", "minuet_g",
+                                       "jingle_both", "brahms_both", "grace_both"})
 
     def test_note_ids_and_measures(self):
         spec = load_piece("ode_harmony")

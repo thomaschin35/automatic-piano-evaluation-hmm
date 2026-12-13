@@ -983,3 +983,253 @@ audio = "recordings/drills/7together-2h-clean.m4a"
 id = "7together-2h-mistake-miss3"
 piece = "drill_together"
 audio = "recordings/drills/7together-2h-mistake-miss3.m4a"
+
+[[take]]
+id = "6auclair-1h-clean-fast"
+piece = "au_clair"
+audio = "recordings/test-set/6auclair-1h-clean-fast.m4a"
+
+[[take]]
+id = "6auclair-1h-clean-loud"
+piece = "au_clair"
+audio = "recordings/test-set/6auclair-1h-clean-loud.m4a"
+
+[[take]]
+id = "6auclair-1h-clean"
+piece = "au_clair"
+audio = "recordings/test-set/6auclair-1h-clean.m4a"
+
+[[take]]
+id = "6auclair-1h-extra6"
+piece = "au_clair"
+audio = "recordings/test-set/6auclair-1h-extra6.m4a"
+
+[[take]]
+id = "6auclair-1h-late12"
+piece = "au_clair"
+audio = "recordings/test-set/6auclair-1h-late12.m4a"
+
+[[take]]
+id = "6brahms-2h-clean-legato"
+piece = "brahms_both"
+audio = "recordings/test-set/6brahms-2h-clean-legato.m4a"
+
+[[take]]
+id = "6brahms-2h-clean-soft"
+piece = "brahms_both"
+audio = "recordings/test-set/6brahms-2h-clean-soft.m4a"
+
+[[take]]
+id = "6brahms-2h-clean"
+piece = "brahms_both"
+audio = "recordings/test-set/6brahms-2h-clean.m4a"
+
+[[take]]
+id = "6brahms-2h-latelh5"
+piece = "brahms_both"
+audio = "recordings/test-set/6brahms-2h-latelh5.m4a"
+
+[[take]]
+id = "6brahms-2h-wrong9"
+piece = "brahms_both"
+audio = "recordings/test-set/6brahms-2h-wrong9.m4a"
+
+[[take]]
+id = "6furelise-1h-clean-slow"
+piece = "fur_elise_rh"
+audio = "recordings/test-set/6furelise-1h-clean-slow.m4a"
+
+[[take]]
+id = "6furelise-1h-clean-soft"
+piece = "fur_elise_rh"
+audio = "recordings/test-set/6furelise-1h-clean-soft.m4a"
+
+[[take]]
+id = "6furelise-1h-clean"
+piece = "fur_elise_rh"
+audio = "recordings/test-set/6furelise-1h-clean.m4a"
+
+[[take]]
+id = "6furelise-1h-late21"
+piece = "fur_elise_rh"
+audio = "recordings/test-set/6furelise-1h-late21.m4a"
+
+[[take]]
+id = "6furelise-1h-wrong4"
+piece = "fur_elise_rh"
+audio = "recordings/test-set/6furelise-1h-wrong4.m4a"
+
+[[take]]
+id = "6furelise-2h-clean-slow"
+piece = "fur_elise"
+audio = "recordings/test-set/6furelise-2h-clean-slow.m4a"
+
+[[take]]
+id = "6furelise-2h-clean-soft"
+piece = "fur_elise"
+audio = "recordings/test-set/6furelise-2h-clean-soft.m4a"
+
+[[take]]
+id = "6furelise-2h-clean"
+piece = "fur_elise"
+audio = "recordings/test-set/6furelise-2h-clean.m4a"
+
+[[take]]
+id = "6furelise-2h-extra27"
+piece = "fur_elise"
+audio = "recordings/test-set/6furelise-2h-extra27.m4a"
+
+[[take]]
+id = "6furelise-2h-misslh4"
+piece = "fur_elise"
+audio = "recordings/test-set/6furelise-2h-misslh4.m4a"
+
+[[take]]
+id = "6grace-2h-clean-bassloud"
+piece = "grace_both"
+audio = "recordings/test-set/6grace-2h-clean-bassloud.m4a"
+
+[[take]]
+id = "6grace-2h-clean-slow"
+piece = "grace_both"
+audio = "recordings/test-set/6grace-2h-clean-slow.m4a"
+
+[[take]]
+id = "6grace-2h-clean"
+piece = "grace_both"
+audio = "recordings/test-set/6grace-2h-clean.m4a"
+
+[[take]]
+id = "6grace-2h-extralh3"
+piece = "grace_both"
+audio = "recordings/test-set/6grace-2h-extralh3.m4a"
+
+[[take]]
+id = "6grace-2h-missrh10"
+piece = "grace_both"
+audio = "recordings/test-set/6grace-2h-missrh10.m4a"
+
+[[take]]
+id = "6green-1h-clean-legato"
+piece = "greensleeves"
+audio = "recordings/test-set/6green-1h-clean-legato.m4a"
+
+[[take]]
+id = "6green-1h-clean-slow"
+piece = "greensleeves"
+audio = "recordings/test-set/6green-1h-clean-slow.m4a"
+
+[[take]]
+id = "6green-1h-clean"
+piece = "greensleeves"
+audio = "recordings/test-set/6green-1h-clean.m4a"
+
+[[take]]
+id = "6green-1h-extra22"
+piece = "greensleeves"
+audio = "recordings/test-set/6green-1h-extra22.m4a"
+
+[[take]]
+id = "6green-1h-wrong15"
+piece = "greensleeves"
+audio = "recordings/test-set/6green-1h-wrong15.m4a"
+
+[[take]]
+id = "6jingle-2h-clean-fast"
+piece = "jingle_both"
+audio = "recordings/test-set/6jingle-2h-clean-fast.m4a"
+
+[[take]]
+id = "6jingle-2h-clean-release"
+piece = "jingle_both"
+audio = "recordings/test-set/6jingle-2h-clean-release.m4a"
+
+[[take]]
+id = "6jingle-2h-clean"
+piece = "jingle_both"
+audio = "recordings/test-set/6jingle-2h-clean.m4a"
+
+[[take]]
+id = "6jingle-2h-extra11"
+piece = "jingle_both"
+audio = "recordings/test-set/6jingle-2h-extra11.m4a"
+
+[[take]]
+id = "6jingle-2h-misslh9"
+piece = "jingle_both"
+audio = "recordings/test-set/6jingle-2h-misslh9.m4a"
+
+[[take]]
+id = "6mary-1h-clean-fast"
+piece = "mary"
+audio = "recordings/test-set/6mary-1h-clean-fast.m4a"
+
+[[take]]
+id = "6mary-1h-clean-soft"
+piece = "mary"
+audio = "recordings/test-set/6mary-1h-clean-soft.m4a"
+
+[[take]]
+id = "6mary-1h-clean"
+piece = "mary"
+audio = "recordings/test-set/6mary-1h-clean.m4a"
+
+[[take]]
+id = "6mary-1h-miss19"
+piece = "mary"
+audio = "recordings/test-set/6mary-1h-miss19.m4a"
+
+[[take]]
+id = "6mary-1h-wrong12"
+piece = "mary"
+audio = "recordings/test-set/6mary-1h-wrong12.m4a"
+
+[[take]]
+id = "6minuet-1h-clean-fast"
+piece = "minuet_g_rh"
+audio = "recordings/test-set/6minuet-1h-clean-fast.m4a"
+
+[[take]]
+id = "6minuet-1h-clean-slow"
+piece = "minuet_g_rh"
+audio = "recordings/test-set/6minuet-1h-clean-slow.m4a"
+
+[[take]]
+id = "6minuet-1h-clean"
+piece = "minuet_g_rh"
+audio = "recordings/test-set/6minuet-1h-clean.m4a"
+
+[[take]]
+id = "6minuet-1h-late17"
+piece = "minuet_g_rh"
+audio = "recordings/test-set/6minuet-1h-late17.m4a"
+
+[[take]]
+id = "6minuet-1h-miss11"
+piece = "minuet_g_rh"
+audio = "recordings/test-set/6minuet-1h-miss11.m4a"
+
+[[take]]
+id = "6minuet-2h-clean-slow"
+piece = "minuet_g"
+audio = "recordings/test-set/6minuet-2h-clean-slow.m4a"
+
+[[take]]
+id = "6minuet-2h-clean-staccato"
+piece = "minuet_g"
+audio = "recordings/test-set/6minuet-2h-clean-staccato.m4a"
+
+[[take]]
+id = "6minuet-2h-clean"
+piece = "minuet_g"
+audio = "recordings/test-set/6minuet-2h-clean.m4a"
+
+[[take]]
+id = "6minuet-2h-misslh5"
+piece = "minuet_g"
+audio = "recordings/test-set/6minuet-2h-misslh5.m4a"
+
+[[take]]
+id = "6minuet-2h-wrong9"
+piece = "minuet_g"
+audio = "recordings/test-set/6minuet-2h-wrong9.m4a"

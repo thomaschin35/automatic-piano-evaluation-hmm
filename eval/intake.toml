@@ -13,7 +13,7 @@
 # Put more specific rules first: the first match wins.
 
 # Folders scanned for new recordings (relative to the repo root).
-folders = ["recordings/eval-interviews/raw", "recordings/person3", "recordings/round2", "recordings/round3", "recordings/round4", "recordings/drills"]
+folders = ["recordings/eval-interviews/raw", "recordings/person3", "recordings/round2", "recordings/round3", "recordings/round4", "recordings/test-set", "recordings/drills"]
 
 [[rule]]
 key = "cmajor"
@@ -107,6 +107,46 @@ piece = "fur_elise_rh"
 key = "furelise"
 hands = "2h"
 piece = "fur_elise"
+
+[[rule]]
+key = "mary"
+hands = "1h"
+piece = "mary"
+
+[[rule]]
+key = "auclair"
+hands = "1h"
+piece = "au_clair"
+
+[[rule]]
+key = "green"
+hands = "1h"
+piece = "greensleeves"
+
+[[rule]]
+key = "minuet"
+hands = "1h"
+piece = "minuet_g_rh"
+
+[[rule]]
+key = "minuet"
+hands = "2h"
+piece = "minuet_g"
+
+[[rule]]
+key = "jingle"
+hands = "2h"
+piece = "jingle_both"
+
+[[rule]]
+key = "brahms"
+hands = "2h"
+piece = "brahms_both"
+
+[[rule]]
+key = "grace"
+hands = "2h"
+piece = "grace_both"
 
 # drills: short cause-targeted pieces for development (eval/DRILLS.md), player digit 7
 

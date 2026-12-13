@@ -1,0 +1,29 @@
+# Round 4 (new piece, late beginner): Amazing Grace in G major, simplified to 7 bars
+# (opening line, closing on the tonic), with a held left-hand note per bar.
+name = "grace_both"
+title = "Amazing Grace, hands together"
+time_signature = [3, 4]
+bpm = 90
+pickup_beats = 1
+
+[hands]
+RH = [
+  ["D4", 1],
+  ["G4", 2], ["B4", 0.5], ["G4", 0.5],
+  ["B4", 2], ["A4", 1],
+  ["G4", 2], ["E4", 1],
+  ["D4", 2], ["D4", 1],
+  ["G4", 2], ["B4", 0.5], ["G4", 0.5],
+  ["B4", 2], ["A4", 1],
+  ["G4", 2],
+]
+LH = [
+  ["rest", 1],
+  ["G3", 3],
+  ["G3", 3],
+  ["C3", 3],
+  ["G3", 3],
+  ["G3", 3],
+  ["D3", 3],
+  ["G3", 2],
+]

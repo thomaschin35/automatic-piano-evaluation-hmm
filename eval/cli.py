@@ -400,7 +400,8 @@ def cmd_check(args) -> int:
             return 2
         print(f"Accepted -> {check.save(board).relative_to(REPO_DIR)}")
         if args.log:
-            log = REPO_DIR / "eval" / "V3_LOG.md"
+            log = REPO_DIR / "local_docs" / "V3_LOG.md"
+            log.parent.mkdir(exist_ok=True)
             with open(log, "a") as f:
                 f.write(f"\n## {time.strftime('%Y-%m-%d %H:%M')}  {args.log}\n\n```\n{check.render(board)}\n```\n")
     return 2 if regressions else 0
@@ -481,7 +482,7 @@ def main(argv=None) -> int:
     p.add_argument("--against", help="compare with another model's accepted scoreboard")
     p.add_argument("--accept", action="store_true", help="store this scoreboard as the accepted one")
     p.add_argument("--force", action="store_true", help="accept even if guarded metrics regressed")
-    p.add_argument("--log", help="with --accept: append the scoreboard to eval/V3_LOG.md under this title")
+    p.add_argument("--log", help="with --accept: append the scoreboard to local_docs/V3_LOG.md under this title")
     p.add_argument("--no-tests", action="store_true")
     p.add_argument("--no-synth", action="store_true")
     p.set_defaults(func=cmd_check)
