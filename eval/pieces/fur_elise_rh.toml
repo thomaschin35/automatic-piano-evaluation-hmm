@@ -1,0 +1,19 @@
+# Fur Elise opening, right hand alone (same notes and units as fur_elise.toml; see the comment there).
+name = "fur_elise_rh"
+title = "Fur Elise, opening, right hand"
+time_signature = [3, 4]
+bpm = 136
+pickup_beats = 1
+
+[hands]
+RH = [
+  ["E5", 0.5], ["D#5", 0.5],
+  ["E5", 0.5], ["D#5", 0.5], ["E5", 0.5], ["B4", 0.5], ["D5", 0.5], ["C5", 0.5],
+  ["A4", 1.5], ["C4", 0.5], ["E4", 0.5], ["A4", 0.5],
+  ["B4", 1.5], ["E4", 0.5], ["G#4", 0.5], ["B4", 0.5],
+  ["C5", 1.5], ["E4", 0.5], ["E5", 0.5], ["D#5", 0.5],
+  ["E5", 0.5], ["D#5", 0.5], ["E5", 0.5], ["B4", 0.5], ["D5", 0.5], ["C5", 0.5],
+  ["A4", 1.5], ["C4", 0.5], ["E4", 0.5], ["A4", 0.5],
+  ["B4", 1.5], ["E4", 0.5], ["C5", 0.5], ["B4", 0.5],
+  ["A4", 1.5],
+]

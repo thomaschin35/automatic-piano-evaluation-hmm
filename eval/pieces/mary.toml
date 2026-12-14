@@ -1,0 +1,17 @@
+# Round 4 (new piece, beginner): Mary Had a Little Lamb, one verse, right hand.
+name = "mary"
+title = "Mary Had a Little Lamb, right hand"
+time_signature = [4, 4]
+bpm = 100
+
+[hands]
+RH = [
+  ["E4", 1], ["D4", 1], ["C4", 1], ["D4", 1],
+  ["E4", 1], ["E4", 1], ["E4", 2],
+  ["D4", 1], ["D4", 1], ["D4", 2],
+  ["E4", 1], ["G4", 1], ["G4", 2],
+  ["E4", 1], ["D4", 1], ["C4", 1], ["D4", 1],
+  ["E4", 1], ["E4", 1], ["E4", 1], ["E4", 1],
+  ["D4", 1], ["D4", 1], ["E4", 1], ["D4", 1],
+  ["C4", 4],
+]

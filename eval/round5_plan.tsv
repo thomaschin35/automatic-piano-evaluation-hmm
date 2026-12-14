@@ -1,0 +1,91 @@
+take	piece	note_id	written	kind	label	played	flag
+7mary-1h-mix1	mary	RH3	C4	missed	missed		
+7mary-1h-mix1	mary	RH13	G4	late	correct		late
+7mary-1h-mix1	mary	RH18	E4	late	correct		late
+7mary-1h-mix2	mary	RH9	D4	late	correct		late
+7mary-1h-mix2	mary	RH14	E4	wrong	wrong_pitch	F4	
+7mary-1h-mix2	mary	RH21	E4	wrong	wrong_pitch	F4	
+7mary-1h-mix3	mary	RH8	D4	extra	extra	C4	
+7mary-1h-mix3	mary	RH15	D4	missed	missed		
+7mary-1h-mix3	mary	RH24	E4	extra	extra	F4	
+7auclair-1h-mix1	au_clair	RH5	E4	late	correct		late
+7auclair-1h-mix1	au_clair	RH9	D4	wrong	wrong_pitch	C4	
+7auclair-1h-mix1	au_clair	RH19	E4	late	correct		late
+7auclair-1h-mix2	au_clair	RH7	C4	missed	missed		
+7auclair-1h-mix2	au_clair	RH12	C4	late	correct		late
+7auclair-1h-mix2	au_clair	RH21	D4	extra	extra	E4	
+7auclair-1h-mix3	au_clair	RH2	C4	extra	extra	B3	
+7auclair-1h-mix3	au_clair	RH13	C4	wrong	wrong_pitch	B3	
+7auclair-1h-mix3	au_clair	RH20	D4	extra	extra	E4	
+7green-1h-mix1	greensleeves	RH2	C5	wrong	wrong_pitch	B4	
+7green-1h-mix1	greensleeves	RH21	C5	wrong	wrong_pitch	B4	
+7green-1h-mix1	greensleeves	RH31	C5	missed	missed		
+7green-1h-mix2	greensleeves	RH5	F5	wrong	wrong_pitch	G5	
+7green-1h-mix2	greensleeves	RH22	D5	missed	missed		
+7green-1h-mix2	greensleeves	RH26	D5	extra	extra	E5	
+7green-1h-mix3	greensleeves	RH9	G4	wrong	wrong_pitch	F4	
+7green-1h-mix3	greensleeves	RH13	A4	wrong	wrong_pitch	B4	
+7green-1h-mix3	greensleeves	RH36	G#4	extra	extra	G4	
+7minuet-1h-mix1	minuet_g_rh	RH8	G4	extra	extra	F4	
+7minuet-1h-mix1	minuet_g_rh	RH21	A4	wrong	wrong_pitch	G4	
+7minuet-1h-mix1	minuet_g_rh	RH28	G4	missed	missed		
+7minuet-1h-mix2	minuet_g_rh	RH9	E5	wrong	wrong_pitch	F5	
+7minuet-1h-mix2	minuet_g_rh	RH14	G5	missed	missed		
+7minuet-1h-mix2	minuet_g_rh	RH22	B4	extra	extra	A4	
+7minuet-1h-mix3	minuet_g_rh	RH4	B4	late	correct		late
+7minuet-1h-mix3	minuet_g_rh	RH17	C5	late	correct		late
+7minuet-1h-mix3	minuet_g_rh	RH27	F#4	extra	extra	F4	
+7furelise-1h-mix1	fur_elise_rh	RH3	E5	late	correct		late
+7furelise-1h-mix1	fur_elise_rh	RH23	E5	late	correct		late
+7furelise-1h-mix1	fur_elise_rh	RH30	A4	missed	missed		
+7furelise-1h-mix2	fur_elise_rh	RH5	E5	missed	missed		
+7furelise-1h-mix2	fur_elise_rh	RH16	B4	missed	missed		
+7furelise-1h-mix2	fur_elise_rh	RH31	B4	missed	missed		
+7furelise-1h-mix3	fur_elise_rh	RH9	A4	extra	extra	G4	
+7furelise-1h-mix3	fur_elise_rh	RH13	B4	wrong	wrong_pitch	C5	
+7furelise-1h-mix3	fur_elise_rh	RH33	C5	late	correct		late
+7jingle-2h-mix1	jingle_both	LH3	C3	wrong	wrong_pitch	D3	
+7jingle-2h-mix1	jingle_both	RH14	F4	extra	extra	G4	
+7jingle-2h-mix1	jingle_both	LH14	B3	wrong	wrong_pitch	C4	
+7jingle-2h-mix2	jingle_both	RH6	E4	wrong	wrong_pitch	F4	
+7jingle-2h-mix2	jingle_both	LH9	F3	late	correct		late
+7jingle-2h-mix2	jingle_both	RH25	D4	late	correct		late
+7jingle-2h-mix3	jingle_both	RH8	G4	missed	missed		
+7jingle-2h-mix3	jingle_both	LH8	G3	wrong	wrong_pitch	A3	
+7jingle-2h-mix3	jingle_both	LH12	G3	wrong	wrong_pitch	F3	
+7brahms-2h-mix1	brahms_both	LH2	C3	extra	extra	D3	
+7brahms-2h-mix1	brahms_both	RH10	B4	missed	missed		
+7brahms-2h-mix1	brahms_both	RH19	F4	extra	extra	E4	
+7brahms-2h-mix2	brahms_both	RH9	C5	late	correct		late
+7brahms-2h-mix2	brahms_both	LH5	G3	missed	missed		
+7brahms-2h-mix2	brahms_both	RH24	G4	extra	extra	A4	
+7brahms-2h-mix3	brahms_both	RH5	E4	wrong	wrong_pitch	D4	
+7brahms-2h-mix3	brahms_both	RH13	G4	missed	missed		
+7brahms-2h-mix3	brahms_both	LH6	G3	late	correct		late
+7grace-2h-mix1	grace_both	LH2	G3	extra	extra	A3	
+7grace-2h-mix1	grace_both	RH10	D4	late	correct		late
+7grace-2h-mix1	grace_both	RH13	G4	wrong	wrong_pitch	F4	
+7grace-2h-mix2	grace_both	RH5	B4	late	correct		late
+7grace-2h-mix2	grace_both	LH3	C3	wrong	wrong_pitch	D3	
+7grace-2h-mix2	grace_both	LH5	G3	late	correct		late
+7grace-2h-mix3	grace_both	LH1	G3	extra	extra	A3	
+7grace-2h-mix3	grace_both	RH7	G4	wrong	wrong_pitch	F4	
+7grace-2h-mix3	grace_both	LH6	D3	missed	missed		
+7minuet-2h-mix1	minuet_g	LH3	C4	extra	extra	D4	
+7minuet-2h-mix1	minuet_g	RH22	B4	late	correct		late
+7minuet-2h-mix1	minuet_g	RH30	B4	missed	missed		
+7minuet-2h-mix2	minuet_g	RH2	G4	wrong	wrong_pitch	F4	
+7minuet-2h-mix2	minuet_g	LH5	A3	missed	missed		
+7minuet-2h-mix2	minuet_g	RH23	C5	late	correct		late
+7minuet-2h-mix3	minuet_g	RH8	G4	extra	extra	F4	
+7minuet-2h-mix3	minuet_g	RH17	C5	late	correct		late
+7minuet-2h-mix3	minuet_g	LH8	B3	missed	missed		
+7furelise-2h-mix1	fur_elise	LH3	A3	late	correct		late
+7furelise-2h-mix1	fur_elise	RH15	G#4	wrong	wrong_pitch	G4	
+7furelise-2h-mix1	fur_elise	LH15	G#3	extra	extra	G3	
+7furelise-2h-mix2	fur_elise	RH6	B4	missed	missed		
+7furelise-2h-mix2	fur_elise	LH8	E3	missed	missed		
+7furelise-2h-mix2	fur_elise	RH31	B4	extra	extra	A4	
+7furelise-2h-mix3	fur_elise	LH1	A2	wrong	wrong_pitch	B2	
+7furelise-2h-mix3	fur_elise	LH9	A3	extra	extra	B3	
+7furelise-2h-mix3	fur_elise	LH17	E3	missed	missed		

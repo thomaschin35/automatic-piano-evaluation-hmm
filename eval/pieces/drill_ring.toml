@@ -1,0 +1,21 @@
+# Drill (development, not blind): FP cause 2 and the latent 7th-partial risk. Left hand holds
+# low keys (whole notes) while the right hand plays the bass key's octaves and partials
+# (C4/G4/C5 over C3, C4 over F2, D4 over G2). A#5 (C3's 7th partial) is never played.
+name = "drill_ring"
+title = "Drill: melody over a held bass, both hands"
+time_signature = [4, 4]
+bpm = 90
+
+[hands]
+RH = [
+  ["C4", 1], ["E4", 1], ["G4", 1], ["C5", 1],
+  ["C4", 1], ["F4", 1], ["A4", 1], ["C5", 1],
+  ["B3", 1], ["D4", 1], ["G4", 1], ["B4", 1],
+  ["C5", 1], ["G4", 1], ["E4", 1], ["C4", 1],
+]
+LH = [
+  ["C3", 4],
+  ["F2", 4],
+  ["G2", 4],
+  ["C3", 4],
+]

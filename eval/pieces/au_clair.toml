@@ -1,0 +1,17 @@
+# Round 4 (new piece, beginner): Au Clair de la Lune, first line played twice, right hand.
+name = "au_clair"
+title = "Au Clair de la Lune, right hand"
+time_signature = [4, 4]
+bpm = 100
+
+[hands]
+RH = [
+  ["C4", 1], ["C4", 1], ["C4", 1], ["D4", 1],
+  ["E4", 2], ["D4", 2],
+  ["C4", 1], ["E4", 1], ["D4", 1], ["D4", 1],
+  ["C4", 4],
+  ["C4", 1], ["C4", 1], ["C4", 1], ["D4", 1],
+  ["E4", 2], ["D4", 2],
+  ["C4", 1], ["E4", 1], ["D4", 1], ["D4", 1],
+  ["C4", 4],
+]

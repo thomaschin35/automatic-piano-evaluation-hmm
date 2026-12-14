@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.wav
+*.mp3
+viz_*/
+*.png
+
+.DS_Store
+prev/
+recordings/
+# eval harness outputs and phone audio
+eval/runs/
+*.m4a
+
+# feature cache and accepted-scoreboard scratch
+eval/cache/
+
+# sheet-music reader env (homr), see ui/README.md
+.venv-omr/
+
+
+# local-only: Claude settings/worktrees, scratch figures, research notes
+.claude/
+figures/
+reports/
+research_notes/
+HANDOFF-*.md
+# working notes kept off the shared branches
+local_docs/

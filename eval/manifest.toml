@@ -1,0 +1,1235 @@
+# Every evaluated recording. Audio paths are relative to the repo root.
+# Labels live at eval/labels/<piece>/<id>.toml. Every take that is labelled and not
+# excluded is scored by `run` and `check`.
+# Add new takes with: python -m eval.cli sync   (or new-take <audio> --piece <piece>)
+
+[[take]]
+id = "c_major_asc"
+piece = "c_major_rh"
+audio = "recordings/aloud/c_major_asc.wav"
+
+[[take]]
+id = "c_scale_1h_1wrong"
+piece = "c_major_rh"
+audio = "recordings/wrong_notes/processed/c_scale_1h_1wrong.wav"
+
+[[take]]
+id = "odeharm"
+piece = "ode_harmony"
+audio = "recordings/aloud/odeharm.wav"
+
+[[take]]
+id = "ode_harm_1wrongM"
+piece = "ode_harmony"
+audio = "recordings/wrong_notes/processed/ode_harm_1wrongM.wav"
+
+[[take]]
+id = "ode_harm_1wrongH"
+piece = "ode_harmony"
+audio = "recordings/wrong_notes/processed/ode_harm_1wrongH.wav"
+
+[[take]]
+id = "1can-1h-1"
+piece = "canon_lh"
+audio = "recordings/eval-interviews/raw/1can-1h-1.m4a"
+exclude = "Canon is out of the test set: its timing labels were made by ear before the definitions were fixed"
+
+[[take]]
+id = "1can-2h-1"
+piece = "canon_both"
+audio = "recordings/eval-interviews/raw/1can-2h-1.m4a"
+exclude = "backtracks to the start of measure 5 mid-take"
+
+[[take]]
+id = "1can-1h-2"
+piece = "canon_lh"
+audio = "recordings/eval-interviews/raw/1can-1h-2.m4a"
+exclude = "Canon is out of the test set: its timing labels were made by ear before the definitions were fixed"
+
+[[take]]
+id = "1can-2h-2"
+piece = "canon_both"
+audio = "recordings/eval-interviews/raw/1can-2h-2.m4a"
+exclude = "Canon is out of the test set: its timing labels were made by ear before the definitions were fixed"
+
+[[take]]
+id = "1cmajor-2h-up"
+piece = "c_major_both"
+audio = "recordings/eval-interviews/raw/1cmajor-2h-up.m4a"
+
+[[take]]
+id = "2can-1h-1"
+piece = "canon_lh"
+audio = "recordings/eval-interviews/raw/2can-1h-1.m4a"
+exclude = "Canon is out of the test set: its timing labels were made by ear before the definitions were fixed"
+
+[[take]]
+id = "2can-2h-1"
+piece = "canon_both"
+audio = "recordings/eval-interviews/raw/2can-2h-1.m4a"
+exclude = "Canon is out of the test set: its timing labels were made by ear before the definitions were fixed"
+
+[[take]]
+id = "2can-1h-2"
+piece = "canon_lh"
+audio = "recordings/eval-interviews/raw/2can-1h-2.m4a"
+exclude = "Canon is out of the test set: its timing labels were made by ear before the definitions were fixed"
+
+[[take]]
+id = "2can-2h-2"
+piece = "canon_both"
+audio = "recordings/eval-interviews/raw/2can-2h-2.m4a"
+exclude = "Canon is out of the test set: its timing labels were made by ear before the definitions were fixed"
+
+[[take]]
+id = "2cmajor-2h-up"
+piece = "c_major_both"
+audio = "recordings/eval-interviews/raw/2cmajor-2h-up.m4a"
+
+[[take]]
+id = "1ode-1h-1"
+piece = "ode_melody"
+audio = "recordings/eval-interviews/raw/1ode-1h-1.m4a"
+
+[[take]]
+id = "1ode-1h-2"
+piece = "ode_melody"
+audio = "recordings/eval-interviews/raw/1ode-1h-2.m4a"
+
+[[take]]
+id = "1ode-1h-3"
+piece = "ode_melody"
+audio = "recordings/eval-interviews/raw/1ode-1h-3.m4a"
+
+[[take]]
+id = "1ode-1h-inc"
+piece = "ode_melody"
+audio = "recordings/eval-interviews/raw/1ode-1h-inc.m4a"
+
+[[take]]
+id = "1ode-1h-miss"
+piece = "ode_melody"
+audio = "recordings/eval-interviews/raw/1ode-1h-miss.m4a"
+
+[[take]]
+id = "2ode-1h-1"
+piece = "ode_melody"
+audio = "recordings/eval-interviews/raw/2ode-1h-1.m4a"
+
+[[take]]
+id = "2ode-1h-2"
+piece = "ode_melody"
+audio = "recordings/eval-interviews/raw/2ode-1h-2.m4a"
+
+[[take]]
+id = "2ode-1h-3"
+piece = "ode_melody"
+audio = "recordings/eval-interviews/raw/2ode-1h-3.m4a"
+
+[[take]]
+id = "2ode-1h-inc"
+piece = "ode_melody"
+audio = "recordings/eval-interviews/raw/2ode-1h-inc.m4a"
+
+[[take]]
+id = "2ode-1h-miss"
+piece = "ode_melody"
+audio = "recordings/eval-interviews/raw/2ode-1h-miss.m4a"
+
+[[take]]
+id = "2ode-1h-wrong"
+piece = "ode_melody"
+audio = "recordings/eval-interviews/raw/2ode-1h-wrong.m4a"
+
+[[take]]
+id = "1cmajor-up"
+piece = "c_major_rh"
+audio = "recordings/eval-interviews/raw/1cmajor-up.m4a"
+
+[[take]]
+id = "2cmajor-1h-up"
+piece = "c_major_rh"
+audio = "recordings/eval-interviews/raw/2cmajor-1h-up.m4a"
+
+[[take]]
+id = "1emajor-1h-up"
+piece = "e_major_rh"
+audio = "recordings/eval-interviews/raw/1emajor-1h-up.m4a"
+
+[[take]]
+id = "2emajor-1h-up"
+piece = "e_major_rh"
+audio = "recordings/eval-interviews/raw/2emajor-1h-up.m4a"
+
+[[take]]
+id = "1emajor-1h-down"
+piece = "e_major_rh_down"
+audio = "recordings/eval-interviews/raw/1emajor-1h-down.m4a"
+
+[[take]]
+id = "1emajor-2h-up"
+piece = "e_major_both"
+audio = "recordings/eval-interviews/raw/1emajor-2h-up.m4a"
+
+[[take]]
+id = "2emajor-2h-up"
+piece = "e_major_both"
+audio = "recordings/eval-interviews/raw/2emajor-2h-up.m4a"
+
+[[take]]
+id = "1ode-2h-1"
+piece = "ode_harmony"
+audio = "recordings/eval-interviews/raw/1ode-2h-1.m4a"
+
+[[take]]
+id = "1ode-2h-2"
+piece = "ode_harmony"
+audio = "recordings/eval-interviews/raw/1ode-2h-2.m4a"
+
+[[take]]
+id = "1ode-2h-3"
+piece = "ode_harmony"
+audio = "recordings/eval-interviews/raw/1ode-2h-3.m4a"
+
+[[take]]
+id = "2ode-2h-1"
+piece = "ode_harmony"
+audio = "recordings/eval-interviews/raw/2ode-2h-1.m4a"
+
+[[take]]
+id = "2ode-2h-2"
+piece = "ode_harmony"
+audio = "recordings/eval-interviews/raw/2ode-2h-2.m4a"
+
+[[take]]
+id = "3cmajor-1h-clean"
+piece = "c_major_rh"
+audio = "recordings/person3/3cmajor-1h-clean.m4a"
+
+[[take]]
+id = "3cmajor-1h-extra3"
+piece = "c_major_rh"
+audio = "recordings/person3/3cmajor-1h-extra3.m4a"
+
+[[take]]
+id = "3cmajor-1h-miss4"
+piece = "c_major_rh"
+audio = "recordings/person3/3cmajor-1h-miss4.m4a"
+
+[[take]]
+id = "3cmajor-1h-overlap6"
+piece = "c_major_rh"
+audio = "recordings/person3/3cmajor-1h-overlap6.m4a"
+exclude = "overlap (key held under the next note) is out of scope for now"
+
+[[take]]
+id = "3cmajor-1h-pause5"
+piece = "c_major_rh"
+audio = "recordings/person3/3cmajor-1h-pause5.m4a"
+
+[[take]]
+id = "3cmajor-1h-restart"
+piece = "c_major_rh"
+audio = "recordings/person3/3cmajor-1h-restart.m4a"
+
+[[take]]
+id = "3cmajor-1h-stretch4"
+piece = "c_major_rh"
+audio = "recordings/person3/3cmajor-1h-stretch4.m4a"
+
+[[take]]
+id = "3cmajor-2h-clean"
+piece = "c_major_both"
+audio = "recordings/person3/3cmajor-2h-clean.m4a"
+
+[[take]]
+id = "3cmajor-2h-wrong5"
+piece = "c_major_both"
+audio = "recordings/person3/3cmajor-2h-wrong5.m4a"
+
+[[take]]
+id = "3emajor-1h-down-clean"
+piece = "e_major_rh_down"
+audio = "recordings/person3/3emajor-1h-down-clean.m4a"
+
+[[take]]
+id = "3emajor-1h-down-extra2"
+piece = "e_major_rh_down"
+audio = "recordings/person3/3emajor-1h-down-extra2.m4a"
+
+[[take]]
+id = "3emajor-1h-down-overlap4"
+piece = "e_major_rh_down"
+audio = "recordings/person3/3emajor-1h-down-overlap4.m4a"
+exclude = "overlap (key held under the next note) is out of scope for now"
+
+[[take]]
+id = "3emajor-1h-down-pause5"
+piece = "e_major_rh_down"
+audio = "recordings/person3/3emajor-1h-down-pause5.m4a"
+
+[[take]]
+id = "3emajor-1h-down-restart"
+piece = "e_major_rh_down"
+audio = "recordings/person3/3emajor-1h-down-restart.m4a"
+
+[[take]]
+id = "3emajor-1h-down-wrong3"
+piece = "e_major_rh_down"
+audio = "recordings/person3/3emajor-1h-down-wrong3.m4a"
+
+[[take]]
+id = "3ode-1h-clean1"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-clean1.m4a"
+
+[[take]]
+id = "3ode-1h-clean2"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-clean2.m4a"
+
+[[take]]
+id = "3ode-1h-extra12"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-extra12.m4a"
+
+[[take]]
+id = "3ode-1h-extra4"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-extra4.m4a"
+
+[[take]]
+id = "3ode-1h-fix6"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-fix6.m4a"
+
+[[take]]
+id = "3ode-1h-miss10"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-miss10.m4a"
+
+[[take]]
+id = "3ode-1h-miss8"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-miss8.m4a"
+
+[[take]]
+id = "3ode-1h-overlap7"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-overlap7.m4a"
+exclude = "overlap (key held under the next note) is out of scope for now"
+
+[[take]]
+id = "3ode-1h-pause4"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-pause4.m4a"
+
+[[take]]
+id = "3ode-1h-pause9"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-pause9.m4a"
+
+[[take]]
+id = "3ode-1h-restart1"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-restart1.m4a"
+
+[[take]]
+id = "3ode-1h-restart5"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-restart5.m4a"
+
+[[take]]
+id = "3ode-1h-restart6"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-restart6.m4a"
+
+[[take]]
+id = "3ode-1h-shift"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-shift.m4a"
+
+[[take]]
+id = "3ode-1h-stop"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-stop.m4a"
+
+[[take]]
+id = "3ode-1h-stretch12"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-stretch12.m4a"
+
+[[take]]
+id = "3ode-1h-wrong3"
+piece = "ode_melody"
+audio = "recordings/person3/3ode-1h-wrong3.m4a"
+
+[[take]]
+id = "3ode-2h-clean"
+piece = "ode_harmony"
+audio = "recordings/person3/3ode-2h-clean.m4a"
+
+[[take]]
+id = "3ode-2h-extralh"
+piece = "ode_harmony"
+audio = "recordings/person3/3ode-2h-extralh.m4a"
+
+[[take]]
+id = "3ode-2h-missrh9"
+piece = "ode_harmony"
+audio = "recordings/person3/3ode-2h-missrh9.m4a"
+
+[[take]]
+id = "3ode-2h-pause9"
+piece = "ode_harmony"
+audio = "recordings/person3/3ode-2h-pause9.m4a"
+
+[[take]]
+id = "4cmajor-1h-clean-soft"
+piece = "c_major_rh"
+audio = "recordings/round2/4cmajor-1h-clean-soft.m4a"
+
+[[take]]
+id = "4cmajor-1h-combo-extra2-wrong7"
+piece = "c_major_rh"
+audio = "recordings/round2/4cmajor-1h-combo-extra2-wrong7.m4a"
+
+[[take]]
+id = "4cmajor-1h-extra-fsharp"
+piece = "c_major_rh"
+audio = "recordings/round2/4cmajor-1h-extra-fsharp.m4a"
+
+[[take]]
+id = "4cmajor-1h-extra-g5-quick"
+piece = "c_major_rh"
+audio = "recordings/round2/4cmajor-1h-extra-g5-quick.m4a"
+
+[[take]]
+id = "4cmajor-1h-late-keep4"
+piece = "c_major_rh"
+audio = "recordings/round2/4cmajor-1h-late-keep4.m4a"
+
+[[take]]
+id = "4cmajor-1h-late-lift7"
+piece = "c_major_rh"
+audio = "recordings/round2/4cmajor-1h-late-lift7.m4a"
+
+[[take]]
+id = "4cmajor-1h-miss-e3f4"
+piece = "c_major_rh"
+audio = "recordings/round2/4cmajor-1h-miss-e3f4.m4a"
+
+[[take]]
+id = "4cmajor-1h-restart-back2"
+piece = "c_major_rh"
+audio = "recordings/round2/4cmajor-1h-restart-back2.m4a"
+
+[[take]]
+id = "4cmajor-1h-wrong-b6"
+piece = "c_major_rh"
+audio = "recordings/round2/4cmajor-1h-wrong-b6.m4a"
+
+[[take]]
+id = "4cmajor-1h-wrong-octave1"
+piece = "c_major_rh"
+audio = "recordings/round2/4cmajor-1h-wrong-octave1.m4a"
+
+[[take]]
+id = "4emajor-1h-down-clean-soft"
+piece = "e_major_rh_down"
+audio = "recordings/round2/4emajor-1h-down-clean-soft.m4a"
+
+[[take]]
+id = "4emajor-1h-down-combo-wrong3-miss7"
+piece = "e_major_rh_down"
+audio = "recordings/round2/4emajor-1h-down-combo-wrong3-miss7.m4a"
+
+[[take]]
+id = "4emajor-1h-down-extra-b4-soft"
+piece = "e_major_rh_down"
+audio = "recordings/round2/4emajor-1h-down-extra-b4-soft.m4a"
+
+[[take]]
+id = "4emajor-1h-down-late-half7"
+piece = "e_major_rh_down"
+audio = "recordings/round2/4emajor-1h-down-late-half7.m4a"
+
+[[take]]
+id = "4emajor-1h-down-late-keep6"
+piece = "e_major_rh_down"
+audio = "recordings/round2/4emajor-1h-down-late-keep6.m4a"
+
+[[take]]
+id = "4emajor-1h-down-late-lift3"
+piece = "e_major_rh_down"
+audio = "recordings/round2/4emajor-1h-down-late-lift3.m4a"
+
+[[take]]
+id = "4emajor-1h-down-miss-gsharp6"
+piece = "e_major_rh_down"
+audio = "recordings/round2/4emajor-1h-down-miss-gsharp6.m4a"
+
+[[take]]
+id = "4emajor-1h-down-restart-pause"
+piece = "e_major_rh_down"
+audio = "recordings/round2/4emajor-1h-down-restart-pause.m4a"
+
+[[take]]
+id = "4emajor-1h-down-wrong-d2"
+piece = "e_major_rh_down"
+audio = "recordings/round2/4emajor-1h-down-wrong-d2.m4a"
+
+[[take]]
+id = "4emajor-1h-down-wrong-g6"
+piece = "e_major_rh_down"
+audio = "recordings/round2/4emajor-1h-down-wrong-g6.m4a"
+
+[[take]]
+id = "4ode-1h-clean-fast"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-clean-fast.m4a"
+
+[[take]]
+id = "4ode-1h-clean-loud"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-clean-loud.m4a"
+
+[[take]]
+id = "4ode-1h-clean-normal"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-clean-normal.m4a"
+
+[[take]]
+id = "4ode-1h-clean-verysoft"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-clean-verysoft.m4a"
+
+[[take]]
+id = "4ode-1h-combo-miss3-late9"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-combo-miss3-late9.m4a"
+
+[[take]]
+id = "4ode-1h-extra-brush-a"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-extra-brush-a.m4a"
+
+[[take]]
+id = "4ode-1h-extra-c10-soft"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-extra-c10-soft.m4a"
+
+[[take]]
+id = "4ode-1h-extra-d15-quick"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-extra-d15-quick.m4a"
+
+[[take]]
+id = "4ode-1h-extra-e2-triple"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-extra-e2-triple.m4a"
+
+[[take]]
+id = "4ode-1h-extra-f6"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-extra-f6.m4a"
+
+[[take]]
+id = "4ode-1h-extra-start"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-extra-start.m4a"
+
+[[take]]
+id = "4ode-1h-late-half11"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-late-half11.m4a"
+
+[[take]]
+id = "4ode-1h-late-keep7"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-late-keep7.m4a"
+
+[[take]]
+id = "4ode-1h-late-lift14"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-late-lift14.m4a"
+
+[[take]]
+id = "4ode-1h-late-two3-10"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-late-two3-10.m4a"
+
+[[take]]
+id = "4ode-1h-miss-c10-keep"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-miss-c10-keep.m4a"
+
+[[take]]
+id = "4ode-1h-miss-e13-drop"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-miss-e13-drop.m4a"
+
+[[take]]
+id = "4ode-1h-miss-e2-keep"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-miss-e2-keep.m4a"
+
+[[take]]
+id = "4ode-1h-miss-f6"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-miss-f6.m4a"
+
+[[take]]
+id = "4ode-1h-miss-first"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-miss-first.m4a"
+
+[[take]]
+id = "4ode-1h-miss-g5-drop"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-miss-g5-drop.m4a"
+
+[[take]]
+id = "4ode-1h-restart-wrong7"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-restart-wrong7.m4a"
+
+[[take]]
+id = "4ode-1h-wrong-anticip3"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-wrong-anticip3.m4a"
+
+[[take]]
+id = "4ode-1h-wrong-dsharp11-soft"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-wrong-dsharp11-soft.m4a"
+
+[[take]]
+id = "4ode-1h-wrong-fix12"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-wrong-fix12.m4a"
+
+[[take]]
+id = "4ode-1h-wrong-repeat3"
+piece = "ode_melody"
+audio = "recordings/round2/4ode-1h-wrong-repeat3.m4a"
+
+[[take]]
+id = "5buns-1h-late-pause15"
+piece = "buns"
+audio = "recordings/round3/5buns-1h-late-pause15.m4a"
+
+[[take]]
+id = "5buns-1h-miss8"
+piece = "buns"
+audio = "recordings/round3/5buns-1h-miss8.m4a"
+
+[[take]]
+id = "5buns-1h-wrong11"
+piece = "buns"
+audio = "recordings/round3/5buns-1h-wrong11.m4a"
+
+[[take]]
+id = "5chigh-1h-clean"
+piece = "c_high"
+audio = "recordings/round3/5chigh-1h-clean.m4a"
+
+[[take]]
+id = "5chigh-1h-extra-g5"
+piece = "c_high"
+audio = "recordings/round3/5chigh-1h-extra-g5.m4a"
+
+[[take]]
+id = "5chigh-1h-miss6-extra13"
+piece = "c_high"
+audio = "recordings/round3/5chigh-1h-miss6-extra13.m4a"
+
+[[take]]
+id = "5chigh-1h-wrong10"
+piece = "c_high"
+audio = "recordings/round3/5chigh-1h-wrong10.m4a"
+
+[[take]]
+id = "5clow-1h-clean"
+piece = "c_low"
+audio = "recordings/round3/5clow-1h-clean.m4a"
+
+[[take]]
+id = "5clow-1h-late-pause9"
+piece = "c_low"
+audio = "recordings/round3/5clow-1h-late-pause9.m4a"
+
+[[take]]
+id = "5clow-1h-wrong5"
+piece = "c_low"
+audio = "recordings/round3/5clow-1h-wrong5.m4a"
+
+[[take]]
+id = "5frere-1h-clean"
+piece = "frere"
+audio = "recordings/round3/5frere-1h-clean.m4a"
+
+[[take]]
+id = "5frere-1h-extra-start"
+piece = "frere"
+audio = "recordings/round3/5frere-1h-extra-start.m4a"
+
+[[take]]
+id = "5frere-1h-late-held9"
+piece = "frere"
+audio = "recordings/round3/5frere-1h-late-held9.m4a"
+
+[[take]]
+id = "5frere-1h-miss11"
+piece = "frere"
+audio = "recordings/round3/5frere-1h-miss11.m4a"
+
+[[take]]
+id = "5frere-1h-restart-bar3"
+piece = "frere"
+audio = "recordings/round3/5frere-1h-restart-bar3.m4a"
+
+[[take]]
+id = "5ode-1h-miss6"
+piece = "ode_melody"
+audio = "recordings/round3/5ode-1h-miss6.m4a"
+
+[[take]]
+id = "5ode-1h-wrong3-late9"
+piece = "ode_melody"
+audio = "recordings/round3/5ode-1h-wrong3-late9.m4a"
+
+[[take]]
+id = "5ode-2h-clean"
+piece = "ode_harmony"
+audio = "recordings/round3/5ode-2h-clean.m4a"
+
+[[take]]
+id = "5ode-2h-extra-a4"
+piece = "ode_harmony"
+audio = "recordings/round3/5ode-2h-extra-a4.m4a"
+
+[[take]]
+id = "5ode-2h-fast"
+piece = "ode_harmony"
+audio = "recordings/round3/5ode-2h-fast.m4a"
+
+[[take]]
+id = "5ode-2h-late-held9"
+piece = "ode_harmony"
+audio = "recordings/round3/5ode-2h-late-held9.m4a"
+
+[[take]]
+id = "5ode-2h-late-rh5"
+piece = "ode_harmony"
+audio = "recordings/round3/5ode-2h-late-rh5.m4a"
+
+[[take]]
+id = "5ode-2h-missrh11"
+piece = "ode_harmony"
+audio = "recordings/round3/5ode-2h-missrh11.m4a"
+
+[[take]]
+id = "5ode-2h-missrh4"
+piece = "ode_harmony"
+audio = "recordings/round3/5ode-2h-missrh4.m4a"
+
+[[take]]
+id = "5ode-2h-restart-bar2"
+piece = "ode_harmony"
+audio = "recordings/round3/5ode-2h-restart-bar2.m4a"
+
+[[take]]
+id = "5ode-2h-soft"
+piece = "ode_harmony"
+audio = "recordings/round3/5ode-2h-soft.m4a"
+
+[[take]]
+id = "5ode-2h-wronglh2"
+piece = "ode_harmony"
+audio = "recordings/round3/5ode-2h-wronglh2.m4a"
+
+[[take]]
+id = "5ode-2h-wrongrh3"
+piece = "ode_harmony"
+audio = "recordings/round3/5ode-2h-wrongrh3.m4a"
+
+[[take]]
+id = "5ode-2h-wrongrh7-misslh4"
+piece = "ode_harmony"
+audio = "recordings/round3/5ode-2h-wrongrh7-misslh4.m4a"
+
+[[take]]
+id = "5rests-1h-clean"
+piece = "rests"
+audio = "recordings/round3/5rests-1h-clean.m4a"
+
+[[take]]
+id = "5rests-1h-extra-rest"
+piece = "rests"
+audio = "recordings/round3/5rests-1h-extra-rest.m4a"
+
+[[take]]
+id = "5twinkle-1h-clean"
+piece = "twinkle"
+audio = "recordings/round3/5twinkle-1h-clean.m4a"
+
+[[take]]
+id = "5twinkle-1h-extra-repeat"
+piece = "twinkle"
+audio = "recordings/round3/5twinkle-1h-extra-repeat.m4a"
+
+[[take]]
+id = "5twinkle-1h-late-pause8"
+piece = "twinkle"
+audio = "recordings/round3/5twinkle-1h-late-pause8.m4a"
+
+[[take]]
+id = "5twinkle-1h-miss2"
+piece = "twinkle"
+audio = "recordings/round3/5twinkle-1h-miss2.m4a"
+
+[[take]]
+id = "5twinkle-1h-restart"
+piece = "twinkle"
+audio = "recordings/round3/5twinkle-1h-restart.m4a"
+
+[[take]]
+id = "5twinkle-1h-wrong5"
+piece = "twinkle"
+audio = "recordings/round3/5twinkle-1h-wrong5.m4a"
+
+[[take]]
+id = "5twinkle-2h-clean"
+piece = "twinkle_both"
+audio = "recordings/round3/5twinkle-2h-clean.m4a"
+
+[[take]]
+id = "5twinkle-2h-extralh"
+piece = "twinkle_both"
+audio = "recordings/round3/5twinkle-2h-extralh.m4a"
+
+[[take]]
+id = "5twinkle-2h-extrarh"
+piece = "twinkle_both"
+audio = "recordings/round3/5twinkle-2h-extrarh.m4a"
+
+[[take]]
+id = "5twinkle-2h-late-both8"
+piece = "twinkle_both"
+audio = "recordings/round3/5twinkle-2h-late-both8.m4a"
+
+[[take]]
+id = "5twinkle-2h-late-lh2"
+piece = "twinkle_both"
+audio = "recordings/round3/5twinkle-2h-late-lh2.m4a"
+
+[[take]]
+id = "5twinkle-2h-misslh2"
+piece = "twinkle_both"
+audio = "recordings/round3/5twinkle-2h-misslh2.m4a"
+
+[[take]]
+id = "5twinkle-2h-misslh6"
+piece = "twinkle_both"
+audio = "recordings/round3/5twinkle-2h-misslh6.m4a"
+
+[[take]]
+id = "5twinkle-2h-restart"
+piece = "twinkle_both"
+audio = "recordings/round3/5twinkle-2h-restart.m4a"
+
+[[take]]
+id = "5twinkle-2h-soft"
+piece = "twinkle_both"
+audio = "recordings/round3/5twinkle-2h-soft.m4a"
+
+[[take]]
+id = "5twinkle-2h-wrong3-late12"
+piece = "twinkle_both"
+audio = "recordings/round3/5twinkle-2h-wrong3-late12.m4a"
+
+[[take]]
+id = "5twinkle-2h-wronglh4"
+piece = "twinkle_both"
+audio = "recordings/round3/5twinkle-2h-wronglh4.m4a"
+
+[[take]]
+id = "5twinkle-2h-wrongrh10"
+piece = "twinkle_both"
+audio = "recordings/round3/5twinkle-2h-wrongrh10.m4a"
+
+[[take]]
+id = "7leap-1h-clean-fast"
+piece = "drill_leap"
+audio = "recordings/drills/7leap-1h-clean-fast.m4a"
+
+[[take]]
+id = "7leap-1h-clean-loud"
+piece = "drill_leap"
+audio = "recordings/drills/7leap-1h-clean-loud.m4a"
+
+[[take]]
+id = "7leap-1h-clean-soft"
+piece = "drill_leap"
+audio = "recordings/drills/7leap-1h-clean-soft.m4a"
+
+[[take]]
+id = "7leap-1h-clean"
+piece = "drill_leap"
+audio = "recordings/drills/7leap-1h-clean.m4a"
+
+[[take]]
+id = "7leap-1h-mistake-extra7"
+piece = "drill_leap"
+audio = "recordings/drills/7leap-1h-mistake-extra7.m4a"
+
+[[take]]
+id = "7repeat-1h-clean-fast"
+piece = "drill_repeat"
+audio = "recordings/drills/7repeat-1h-clean-fast.m4a"
+
+[[take]]
+id = "7repeat-1h-clean-loud"
+piece = "drill_repeat"
+audio = "recordings/drills/7repeat-1h-clean-loud.m4a"
+
+[[take]]
+id = "7repeat-1h-clean-soft"
+piece = "drill_repeat"
+audio = "recordings/drills/7repeat-1h-clean-soft.m4a"
+
+[[take]]
+id = "7repeat-1h-clean-staccato"
+piece = "drill_repeat"
+audio = "recordings/drills/7repeat-1h-clean-staccato.m4a"
+
+[[take]]
+id = "7repeat-1h-clean"
+piece = "drill_repeat"
+audio = "recordings/drills/7repeat-1h-clean.m4a"
+
+[[take]]
+id = "7ring-2h-clean-bassloud"
+piece = "drill_ring"
+audio = "recordings/drills/7ring-2h-clean-bassloud.m4a"
+
+[[take]]
+id = "7ring-2h-clean-fast"
+piece = "drill_ring"
+audio = "recordings/drills/7ring-2h-clean-fast.m4a"
+
+[[take]]
+id = "7ring-2h-clean-legato"
+piece = "drill_ring"
+audio = "recordings/drills/7ring-2h-clean-legato.m4a"
+
+[[take]]
+id = "7ring-2h-clean-release"
+piece = "drill_ring"
+audio = "recordings/drills/7ring-2h-clean-release.m4a"
+
+[[take]]
+id = "7ring-2h-clean"
+piece = "drill_ring"
+audio = "recordings/drills/7ring-2h-clean.m4a"
+
+[[take]]
+id = "7semitone-1h-clean-legato"
+piece = "drill_semitone"
+audio = "recordings/drills/7semitone-1h-clean-legato.m4a"
+
+[[take]]
+id = "7semitone-1h-clean-loud"
+piece = "drill_semitone"
+audio = "recordings/drills/7semitone-1h-clean-loud.m4a"
+
+[[take]]
+id = "7semitone-1h-clean-slow"
+piece = "drill_semitone"
+audio = "recordings/drills/7semitone-1h-clean-slow.m4a"
+
+[[take]]
+id = "7semitone-1h-clean-soft"
+piece = "drill_semitone"
+audio = "recordings/drills/7semitone-1h-clean-soft.m4a"
+
+[[take]]
+id = "7semitone-1h-clean"
+piece = "drill_semitone"
+audio = "recordings/drills/7semitone-1h-clean.m4a"
+
+[[take]]
+id = "7together-2h-clean-bassloud"
+piece = "drill_together"
+audio = "recordings/drills/7together-2h-clean-bassloud.m4a"
+
+[[take]]
+id = "7together-2h-clean-loud"
+piece = "drill_together"
+audio = "recordings/drills/7together-2h-clean-loud.m4a"
+
+[[take]]
+id = "7together-2h-clean-soft"
+piece = "drill_together"
+audio = "recordings/drills/7together-2h-clean-soft.m4a"
+
+[[take]]
+id = "7together-2h-clean"
+piece = "drill_together"
+audio = "recordings/drills/7together-2h-clean.m4a"
+
+[[take]]
+id = "7together-2h-mistake-miss3"
+piece = "drill_together"
+audio = "recordings/drills/7together-2h-mistake-miss3.m4a"
+
+[[take]]
+id = "6auclair-1h-clean-fast"
+piece = "au_clair"
+audio = "recordings/test-set/6auclair-1h-clean-fast.m4a"
+
+[[take]]
+id = "6auclair-1h-clean-loud"
+piece = "au_clair"
+audio = "recordings/test-set/6auclair-1h-clean-loud.m4a"
+
+[[take]]
+id = "6auclair-1h-clean"
+piece = "au_clair"
+audio = "recordings/test-set/6auclair-1h-clean.m4a"
+
+[[take]]
+id = "6auclair-1h-extra6"
+piece = "au_clair"
+audio = "recordings/test-set/6auclair-1h-extra6.m4a"
+
+[[take]]
+id = "6auclair-1h-late12"
+piece = "au_clair"
+audio = "recordings/test-set/6auclair-1h-late12.m4a"
+
+[[take]]
+id = "6brahms-2h-clean-legato"
+piece = "brahms_both"
+audio = "recordings/test-set/6brahms-2h-clean-legato.m4a"
+
+[[take]]
+id = "6brahms-2h-clean-soft"
+piece = "brahms_both"
+audio = "recordings/test-set/6brahms-2h-clean-soft.m4a"
+
+[[take]]
+id = "6brahms-2h-clean"
+piece = "brahms_both"
+audio = "recordings/test-set/6brahms-2h-clean.m4a"
+
+[[take]]
+id = "6brahms-2h-latelh5"
+piece = "brahms_both"
+audio = "recordings/test-set/6brahms-2h-latelh5.m4a"
+
+[[take]]
+id = "6brahms-2h-wrong9"
+piece = "brahms_both"
+audio = "recordings/test-set/6brahms-2h-wrong9.m4a"
+
+[[take]]
+id = "6furelise-1h-clean-slow"
+piece = "fur_elise_rh"
+audio = "recordings/test-set/6furelise-1h-clean-slow.m4a"
+
+[[take]]
+id = "6furelise-1h-clean-soft"
+piece = "fur_elise_rh"
+audio = "recordings/test-set/6furelise-1h-clean-soft.m4a"
+
+[[take]]
+id = "6furelise-1h-clean"
+piece = "fur_elise_rh"
+audio = "recordings/test-set/6furelise-1h-clean.m4a"
+
+[[take]]
+id = "6furelise-1h-late21"
+piece = "fur_elise_rh"
+audio = "recordings/test-set/6furelise-1h-late21.m4a"
+
+[[take]]
+id = "6furelise-1h-wrong4"
+piece = "fur_elise_rh"
+audio = "recordings/test-set/6furelise-1h-wrong4.m4a"
+
+[[take]]
+id = "6furelise-2h-clean-slow"
+piece = "fur_elise"
+audio = "recordings/test-set/6furelise-2h-clean-slow.m4a"
+
+[[take]]
+id = "6furelise-2h-clean-soft"
+piece = "fur_elise"
+audio = "recordings/test-set/6furelise-2h-clean-soft.m4a"
+
+[[take]]
+id = "6furelise-2h-clean"
+piece = "fur_elise"
+audio = "recordings/test-set/6furelise-2h-clean.m4a"
+
+[[take]]
+id = "6furelise-2h-extra27"
+piece = "fur_elise"
+audio = "recordings/test-set/6furelise-2h-extra27.m4a"
+
+[[take]]
+id = "6furelise-2h-misslh4"
+piece = "fur_elise"
+audio = "recordings/test-set/6furelise-2h-misslh4.m4a"
+
+[[take]]
+id = "6grace-2h-clean-bassloud"
+piece = "grace_both"
+audio = "recordings/test-set/6grace-2h-clean-bassloud.m4a"
+
+[[take]]
+id = "6grace-2h-clean-slow"
+piece = "grace_both"
+audio = "recordings/test-set/6grace-2h-clean-slow.m4a"
+
+[[take]]
+id = "6grace-2h-clean"
+piece = "grace_both"
+audio = "recordings/test-set/6grace-2h-clean.m4a"
+
+[[take]]
+id = "6grace-2h-extralh3"
+piece = "grace_both"
+audio = "recordings/test-set/6grace-2h-extralh3.m4a"
+
+[[take]]
+id = "6grace-2h-missrh10"
+piece = "grace_both"
+audio = "recordings/test-set/6grace-2h-missrh10.m4a"
+
+[[take]]
+id = "6green-1h-clean-legato"
+piece = "greensleeves"
+audio = "recordings/test-set/6green-1h-clean-legato.m4a"
+
+[[take]]
+id = "6green-1h-clean-slow"
+piece = "greensleeves"
+audio = "recordings/test-set/6green-1h-clean-slow.m4a"
+
+[[take]]
+id = "6green-1h-clean"
+piece = "greensleeves"
+audio = "recordings/test-set/6green-1h-clean.m4a"
+
+[[take]]
+id = "6green-1h-extra22"
+piece = "greensleeves"
+audio = "recordings/test-set/6green-1h-extra22.m4a"
+
+[[take]]
+id = "6green-1h-wrong15"
+piece = "greensleeves"
+audio = "recordings/test-set/6green-1h-wrong15.m4a"
+
+[[take]]
+id = "6jingle-2h-clean-fast"
+piece = "jingle_both"
+audio = "recordings/test-set/6jingle-2h-clean-fast.m4a"
+
+[[take]]
+id = "6jingle-2h-clean-release"
+piece = "jingle_both"
+audio = "recordings/test-set/6jingle-2h-clean-release.m4a"
+
+[[take]]
+id = "6jingle-2h-clean"
+piece = "jingle_both"
+audio = "recordings/test-set/6jingle-2h-clean.m4a"
+
+[[take]]
+id = "6jingle-2h-extra11"
+piece = "jingle_both"
+audio = "recordings/test-set/6jingle-2h-extra11.m4a"
+
+[[take]]
+id = "6jingle-2h-misslh9"
+piece = "jingle_both"
+audio = "recordings/test-set/6jingle-2h-misslh9.m4a"
+
+[[take]]
+id = "6mary-1h-clean-fast"
+piece = "mary"
+audio = "recordings/test-set/6mary-1h-clean-fast.m4a"
+
+[[take]]
+id = "6mary-1h-clean-soft"
+piece = "mary"
+audio = "recordings/test-set/6mary-1h-clean-soft.m4a"
+
+[[take]]
+id = "6mary-1h-clean"
+piece = "mary"
+audio = "recordings/test-set/6mary-1h-clean.m4a"
+
+[[take]]
+id = "6mary-1h-miss19"
+piece = "mary"
+audio = "recordings/test-set/6mary-1h-miss19.m4a"
+
+[[take]]
+id = "6mary-1h-wrong12"
+piece = "mary"
+audio = "recordings/test-set/6mary-1h-wrong12.m4a"
+
+[[take]]
+id = "6minuet-1h-clean-fast"
+piece = "minuet_g_rh"
+audio = "recordings/test-set/6minuet-1h-clean-fast.m4a"
+
+[[take]]
+id = "6minuet-1h-clean-slow"
+piece = "minuet_g_rh"
+audio = "recordings/test-set/6minuet-1h-clean-slow.m4a"
+
+[[take]]
+id = "6minuet-1h-clean"
+piece = "minuet_g_rh"
+audio = "recordings/test-set/6minuet-1h-clean.m4a"
+
+[[take]]
+id = "6minuet-1h-late17"
+piece = "minuet_g_rh"
+audio = "recordings/test-set/6minuet-1h-late17.m4a"
+
+[[take]]
+id = "6minuet-1h-miss11"
+piece = "minuet_g_rh"
+audio = "recordings/test-set/6minuet-1h-miss11.m4a"
+
+[[take]]
+id = "6minuet-2h-clean-slow"
+piece = "minuet_g"
+audio = "recordings/test-set/6minuet-2h-clean-slow.m4a"
+
+[[take]]
+id = "6minuet-2h-clean-staccato"
+piece = "minuet_g"
+audio = "recordings/test-set/6minuet-2h-clean-staccato.m4a"
+
+[[take]]
+id = "6minuet-2h-clean"
+piece = "minuet_g"
+audio = "recordings/test-set/6minuet-2h-clean.m4a"
+
+[[take]]
+id = "6minuet-2h-misslh5"
+piece = "minuet_g"
+audio = "recordings/test-set/6minuet-2h-misslh5.m4a"
+
+[[take]]
+id = "6minuet-2h-wrong9"
+piece = "minuet_g"
+audio = "recordings/test-set/6minuet-2h-wrong9.m4a"

@@ -1,0 +1,10 @@
+# Generated from 'labels_manual_errors.csv' by `python -m eval.cli import-sheet`.
+# Edit the shared sheet and re-import rather than editing this file.
+piece = "drill_leap"
+perfect = false
+
+[[error]]
+after = "RH6"
+type = "extra"
+played = "E5"
+comment = "drills shot list"
